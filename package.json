@@ -1,0 +1,9 @@
+{
+  "name": "biblical-history-explorer",
+  "private": true,
+  "type": "module",
+  "description": "Statyczna aplikacja bez builda. Plik istnieje tylko po to, aby Node traktował js/ i scripts/ jako moduły ES (walidacja danych).",
+  "scripts": {
+    "validate": "node scripts/validate-data.mjs"
+  }
+}

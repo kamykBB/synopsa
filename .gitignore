@@ -1,0 +1,23 @@
+﻿# Zależności i artefakty
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Systemowe
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Edytory (zostaje tylko lista zalecanych rozszerzeń)
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Pliki tymczasowe i robocze (zrzuty ekranu, kopie zapasowe, szkice)
+*.tmp
+*.bak
+*.orig
+scratch/
+tmp/
+*.zip
