@@ -294,3 +294,9 @@ body.is-resizing .map-panel, body.is-resizing .timeline-wrap { pointer-events: n
 .area-picker button { display: flex; align-items: center; gap: .5rem; width: 100%; border: 0; background: transparent; padding: .3rem .4rem; border-radius: 6px; font-size: .85rem; text-align: left; cursor: pointer; }
 .area-picker button:hover { background: var(--surface); }
 .area-picker i { width: .7rem; height: .7rem; border-radius: 3px; flex: none; }
+
+/* Grot strzałki na końcu trasy */
+.route-arrow { background: none; border: 0; }
+.route-arrow i { display: block; width: 0; height: 0; margin: 0 auto; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 14px solid #6e3f35; transform-origin: 50% 60%; filter: drop-shadow(0 0 1.5px rgb(255 255 255 / .9)); }
+.map-label-route { max-width: 260px; white-space: normal; }
+.map-label-desc { font-weight: 400; color: var(--muted); font-size: .72rem; }

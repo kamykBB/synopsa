@@ -30,3 +30,9 @@ export const LAYERS = [
   { id: "canon",       name: "Księgi kanonu",    color: "#4f7f73" },
   { id: "period",      name: "Okresy",           color: "#1f3d38" },
 ];
+
+/** Kategorie tras i miejsc z locations.json (pole "category"); nieznane są wyświetlane bez zmian. */
+export const PLACE_CATEGORY_LABELS = {
+  migration: "Wędrówka / przesiedlenie", deportation: "Deportacje, powroty i przesiedlenia", campaign: "Wyprawa wojenna",
+  patriarchs: "Wędrówki patriarchów", exodus: "Wyjście i wejście do Kanaanu", trade: "Szlak handlowy", region: "Obszar",
+};

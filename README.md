@@ -117,7 +117,7 @@ Po kliknięciu „Babilon" (na mapie) podświetlą się na osi czasu wszystkie p
   "description": "...", "relatedLocations": [], "relatedEvents": [], "references": [] }
 ```
 
-`geometry.kind`: `point` (1 punkt), `area` (wielokąt, min. 3 punkty), `route` (linia, min. 2 punkty). Miejsca z `startYear`/`endYear` są filtrowane suwakiem czasu.
+`geometry.kind`: `point` (1 punkt), `area` (wielokąt, min. 3 punkty), `route` (linia, min. 2 punkty). **Rekord osi czasu może mieć własne pole `geometry`** (oraz opcjonalnie `areaColor` dla obszaru): to ten sam obiekt widoczny na osi i na mapie (np. Edom jako królestwo i obszar, stanowisko archeologiczne i jego miejsce, Wyjście i jego trasa), z jednym opisem i jednym zestawem powiązań. Osobny wpis w `locations.json` zakładamy tylko dla miejsc, które nie są niczym innym (np. miasta bez własnego wpisu). Miejsca z `startYear`/`endYear` są filtrowane suwakiem czasu.
 
 ## Jak dodać…
 

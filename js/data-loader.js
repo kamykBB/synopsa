@@ -118,13 +118,17 @@ export async function loadModel(base = "data/") {
     const out = { events: [], places: [] };
     for (const otherId of related.get(id) ?? []) {
       const other = byId.get(otherId);
-      if (other.kind === "location") out.places.push(other);
-      else if (other.kind === "timeline" || other.kind === "row") out.events.push(other);
+      if (other.kind === "location" || other.geometry) out.places.push(other);
+      if (other.kind === "timeline" || other.kind === "row") out.events.push(other);
     }
     const byStart = (a, b) => (a.startYear ?? 0) - (b.startYear ?? 0);
     out.events.sort(byStart);
     return out;
   };
 
-  return { layers: LAYERS, config, groups: config.groups, rows, timelineRecords, locations, sources, byId, related, neighbors, warnings };
+  // Rekordy osi czasu z polem "geometry" (scalone duplikaty: państwo + jego obszar, stanowisko + jego miejsce, wydarzenie + trasa)
+  // są jednocześnie miejscami na mapie. To ten sam obiekt: jedno id, jeden opis, jedne powiązania.
+  const mapPlaces = [...locations, ...timelineRecords.filter((r) => r.geometry)];
+
+  return { layers: LAYERS, config, groups: config.groups, rows, timelineRecords, locations: mapPlaces, sources, byId, related, neighbors, warnings };
 }

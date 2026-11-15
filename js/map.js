@@ -90,6 +90,8 @@ export function createMap({ mount, model, onSelect }) {
     mapResizeTimer = setTimeout(() => map.invalidateSize(), 120);
   }).observe(container);
 
+  const routeRenderer = L.canvas({ pane: "routes", tolerance: 10 });
+
   // --- Warstwy ---------------------------------------------------------------
   const entries = new Map(); // id -> { loc, layer, shown, mode }
   for (const loc of model.locations) {
@@ -106,11 +108,34 @@ export function createMap({ mount, model, onSelect }) {
       layer.on("mouseout", () => { const e = entries.get(loc.id); if (e.mode) layer.setStyle(styleFor(loc, e.mode)); });
     } else {
       // Szersza tolerancja kliknięcia dla cienkich tras
-      layer = L.polyline(coords, { pane: "routes", lineCap: "round", renderer: L.canvas({ pane: "routes", tolerance: 8 }), bubblingMouseEvents: false });
-      layer.on("click", () => onSelect(loc.id));
+      // Jeden wspólny renderer dla wszystkich tras (osobne canvasy nakładałyby się i tylko ostatni reagowałby na mysz).
+      // Kliknięcie obsługuje klik w mapę (niżej), który zbiera wszystkie trasy i obszary w tym miejscu.
+      layer = L.polyline(coords, { pane: "routes", lineCap: "round", renderer: routeRenderer });
     }
-    entries.set(loc.id, { loc, layer, shown: false, mode: null, size: kind === "area" ? areaSize(coords) : 0 });
+    entries.set(loc.id, { loc, layer, shown: false, mode: null, size: kind === "area" ? areaSize(coords) : 0, arrow: kind === "route" ? makeArrow(loc) : null });
   }
+
+  /** Grot strzałki na końcu trasy (kierunek wędrówki, deportacji, wyprawy). */
+  function makeArrow(loc) {
+    const c = loc.geometry.coords;
+    const arrow = L.marker(c[c.length - 1], {
+      pane: "points", interactive: false, keyboard: false,
+      icon: L.divIcon({ className: "route-arrow", html: "<i></i>", iconSize: [14, 14], iconAnchor: [7, 7] }),
+    });
+    arrow._loc = loc;
+    return arrow;
+  }
+  function orientArrow(entry) {
+    const c = entry.loc.geometry.coords;
+    const el = entry.arrow?.getElement()?.firstChild;
+    if (!el) return;
+    const a = map.latLngToLayerPoint(c[c.length - 2]);
+    const b = map.latLngToLayerPoint(c[c.length - 1]);
+    const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90;
+    el.style.transform = `rotate(${deg}deg)`;
+    el.style.borderBottomColor = entry.mode === "active" ? ACCENT : (entry.loc.color ?? "#6e3f35");
+  }
+  map.on("zoomend", () => { for (const en of entries.values()) if (en.shown && en.arrow) orientArrow(en); });
 
   /** Przybliżone pole obszaru (do kolejności rysowania: mniejsze na wierzchu). */
   function areaSize(coords) {
@@ -135,21 +160,34 @@ export function createMap({ mount, model, onSelect }) {
   }
 
   // Klik w puste miejsce mapy: obszary pod kursorem. Jeden – wybierz; kilka – pokaż listę do wyboru.
+  /** Odległość (px ekranu) od punktu kliknięcia do najbliższego odcinka trasy. */
+  function routeDistance(latlng, coords) {
+    const p = map.latLngToLayerPoint(latlng);
+    let best = Infinity;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const d = L.LineUtil.pointToSegmentDistance(p, map.latLngToLayerPoint(coords[i]), map.latLngToLayerPoint(coords[i + 1]));
+      if (d < best) best = d;
+    }
+    return best;
+  }
+
   map.on("click", (e) => {
-    const hits = [...entries.values()].filter((en) => en.shown && en.loc.geometry.kind === "area" && inside(e.latlng, en.loc.geometry.coords))
+    const hits = [...entries.values()].filter((en) => en.shown && (
+      (en.loc.geometry.kind === "area" && inside(e.latlng, en.loc.geometry.coords)) ||
+      (en.loc.geometry.kind === "route" && routeDistance(e.latlng, en.loc.geometry.coords) <= 10)))
       .sort((a, b) => a.size - b.size);
     if (hits.length === 0) return;
     if (hits.length === 1) { onSelect(hits[0].loc.id); return; }
     const box = document.createElement("div");
     box.className = "area-picker";
     const title = document.createElement("p");
-    title.textContent = "Obszary w tym miejscu:";
+    title.textContent = "Obiekty w tym miejscu:";
     box.append(title);
     for (const en of hits) {
       const b = document.createElement("button");
       b.type = "button";
-      b.innerHTML = `<i style="background:${en.loc.color}"></i>`;
-      b.append(en.loc.name);
+      b.innerHTML = `<i style="background:${en.loc.areaColor ?? en.loc.color}"></i>`;
+      b.append(en.loc.name + (en.loc.geometry.kind === "route" ? " (trasa)" : ""));
       b.addEventListener("click", () => { map.closePopup(); onSelect(en.loc.id); });
       box.append(b);
     }
@@ -165,19 +203,24 @@ export function createMap({ mount, model, onSelect }) {
     }
     if (kind === "area") {
       // Delikatne kolory zbliżone do pasków na osi czasu (pole loc.color z locations.json)
-      return { color: active ? ACCENT : loc.color, weight: active ? 2.5 : 1.5, dashArray: active ? null : "5 3", fillColor: active ? ACCENT : loc.color, fillOpacity: active ? 0.22 : muted ? 0.04 : 0.12, opacity: muted ? 0.35 : 0.85 };
+      const col = loc.areaColor ?? loc.color;
+      return { color: active ? ACCENT : col, weight: active ? 2.5 : 1.5, dashArray: active ? null : "5 3", fillColor: active ? ACCENT : col, fillOpacity: active ? 0.22 : muted ? 0.04 : 0.12, opacity: muted ? 0.35 : 0.85 };
     }
-    return { color: active ? ACCENT : "#6e3f35", weight: active ? 4 : 2.5, dashArray: active ? null : "7 6", opacity: muted ? 0.3 : 0.9 };
+    return { color: active ? ACCENT : (loc.color ?? "#6e3f35"), weight: active ? 4 : 3, dashArray: active ? null : "7 6", opacity: muted ? 0.3 : 0.9 };
   }
 
   function applyMode(entry, mode) {
     entry.layer.setStyle(styleFor(entry.loc, mode));
     entry.layer.unbindTooltip();
-    entry.layer.bindTooltip(entry.loc.name, mode === "active"
+    // Trasy: po najechaniu krótki opis (pierwsze zdanie) pod nazwą
+    const isRoute = entry.loc.geometry.kind === "route";
+    const hint = isRoute && entry.loc.description ? `<br><span class="map-label-desc">${entry.loc.description.split(/(?<=[.!?])\s/)[0]}</span>` : "";
+    entry.layer.bindTooltip(mode === "active" ? entry.loc.name : `<strong>${entry.loc.name}</strong>${hint}`, mode === "active"
       ? { permanent: true, direction: "top", className: "map-label map-label-active", offset: [0, -4] }
-      : { sticky: true, direction: "top", className: "map-label" });
+      : { sticky: true, direction: "top", className: `map-label${isRoute ? " map-label-route" : ""}` });
     if (mode === "active") entry.layer.bringToFront();
     entry.mode = mode;
+    if (entry.arrow) { if (entry.shown && !entry.arrow._map) entry.arrow.addTo(map); orientArrow(entry); entry.arrow.setOpacity(mode === "muted" ? 0.35 : 1); }
   }
 
   /** Mniejsze obszary leżą na większych, żeby żaden nie był całkowicie przykryty. */
@@ -194,7 +237,7 @@ export function createMap({ mount, model, onSelect }) {
     for (const entry of entries.values()) {
       const visible = view.visibleLocations.has(entry.loc.id);
       if (visible && !entry.shown) { entry.layer.addTo(map); entry.shown = true; entry.mode = null; changed = true; }
-      if (!visible && entry.shown) { entry.layer.remove(); entry.shown = false; changed = true; }
+      if (!visible && entry.shown) { entry.layer.remove(); entry.arrow?.remove(); entry.shown = false; changed = true; }
       if (!visible) continue;
       const mode = sel ? (sel.locationIds.has(entry.loc.id) ? "active" : "muted") : "normal";
       if (entry.mode !== mode) { applyMode(entry, mode); changed = true; }

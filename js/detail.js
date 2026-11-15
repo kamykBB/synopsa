@@ -2,7 +2,7 @@
 // Pokazuje tylko te sekcje, dla których rekord ma dane.
 
 import { h, formatRange } from "./utils.js";
-import { typeLabel, confidenceLabel } from "./labels.js";
+import { typeLabel, confidenceLabel, PLACE_CATEGORY_LABELS } from "./labels.js";
 import { bookScope } from "./filters.js";
 
 const STAGE_LABELS = { oral: "Tradycja ustna", written: "Spisanie", redaction: "Redakcja" };
@@ -53,7 +53,7 @@ export function createDetail({ mount, model, onSelect, onClose, onBack, onShowOn
     const bibliography = refs.map((r) => model.byId.get(r)).filter((r) => r?.kind === "source");
     const plain = refs.filter((r) => !model.byId.has(r));
 
-    const category = rec.kind === "location" ? rec.category : rec.row ? `${rec.row.groupName} › ${rec.row.name}` : rec.category;
+    const category = rec.kind === "location" ? (PLACE_CATEGORY_LABELS[rec.category] ?? rec.category) : rec.row ? `${rec.row.groupName} › ${rec.row.name}` : rec.category;
     const meta = h("dl", { class: "meta" },
       h("dt", {}, "Typ"), h("dd", {}, typeLabel(rec.type)),
       h("dt", {}, "Kategoria"), h("dd", {}, category),

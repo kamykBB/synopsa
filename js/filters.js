@@ -81,7 +81,7 @@ export function computeView(model, state) {
   if (selected) {
     const { events, places } = model.neighbors(selected.id);
     const locationIds = new Set(places.map((p) => p.id));
-    if (selected.kind === "location") locationIds.add(selected.id);
+    if (selected.kind === "location" || selected.geometry) locationIds.add(selected.id);
     if (selected.kind === "row") for (const ev of events) for (const p of model.neighbors(ev.id).places) locationIds.add(p.id);
     selection = { id: selected.id, locationIds, eventIds: new Set(events.map((e) => e.id)) };
   }
@@ -91,6 +91,8 @@ export function computeView(model, state) {
   const visibleLocations = new Set();
   for (const loc of model.locations) {
     if (selection?.locationIds.has(loc.id)) { visibleLocations.add(loc.id); continue; }
+    // Scalony rekord (oś czasu + geometria): na mapie jest widoczny dokładnie wtedy, gdy jest widoczny na osi.
+    if (loc.kind === "timeline") { if (visibleIds.has(loc.id)) visibleLocations.add(loc.id); continue; }
     if (!overlaps(loc, from, to)) continue;
     const eventLinks = [...model.related.get(loc.id)].filter((id) => model.byId.get(id).kind === "timeline");
     const relevant = eventLinks.length === 0 ? tokens.length === 0 : eventLinks.some((id) => visibleIds.has(id));

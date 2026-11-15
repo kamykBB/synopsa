@@ -23,19 +23,19 @@
     {
       "id": "political", "name": "Historia", "color": "#3a4554",
       "rows": [
-        { "id": "mesopotamia", "name": "Sumer i Akad", "description": "Pierwsze miasta-państwa świata (Ur, Uruk, Nippur), pismo klinowe, imperium akadyjskie i III dynastia z Ur. Kultura, w której osadzone są początki Biblii (Rdz 1–11, Ur Abrahama).", "relatedLocations": ["loc-ur", "loc-uruk", "loc-nippur"] },
+        { "id": "mesopotamia", "name": "Sumer i Akad", "description": "Pierwsze miasta-państwa świata (Ur, Uruk, Nippur), pismo klinowe, imperium akadyjskie i III dynastia z Ur. Kultura, w której osadzone są początki Biblii (Rdz 1–11, Ur Abrahama).", "relatedLocations": ["arch-site-ur", "loc-uruk", "loc-nippur"] },
         { "id": "egypt", "name": "Egipt", "description": "Starożytny Egipt od Starego do Późnego Państwa wraz z jego kulturą, językiem i znaleziskami. W Biblii kraj pobytu Józefa i niewoli, a w epoce brązu władca Kanaanu.", "relatedLocations": ["loc-memphis", "loc-thebes", "loc-pi-ramesses", "loc-amarna", "loc-elephantine"] },
-        { "id": "hittites", "name": "Hetyci", "description": "Państwo Hetytów z Anatolii (Hattusa), rywal Egiptu w epoce późnego brązu. Biblijni Hetyci tylko częściowo odpowiadają temu państwu.", "relatedLocations": ["loc-hattusa", "loc-ugarit"] },
+        { "id": "hittites", "name": "Hetyci", "description": "Państwo Hetytów z Anatolii (Hattusa), rywal Egiptu w epoce późnego brązu. Biblijni Hetyci tylko częściowo odpowiadają temu państwu.", "relatedLocations": ["arch-site-hattusa", "arch-site-ugarit"] },
         { "id": "mitanni", "name": "Mitanni", "description": "Państwo Hurytów w północnej Mezopotamii (XV–XIII w. p.n.e.), potęga w czasach Amarny.", "relatedLocations": ["loc-haran"] },
         { "id": "assyria", "name": "Asyria", "description": "Asyria od okresu staroasyryjskiego po imperium nowoasyryjskie, które zniszczyło królestwo Izraela (722) i zagroziło Judzie (701).", "relatedLocations": ["loc-assur", "loc-nineveh"] },
         { "id": "babylonia", "name": "Babilonia", "description": "Babilonia od Hammurabiego po imperium nowobabilońskie, które zburzyło Jerozolimę (586) i deportowało elity Judy.", "relatedLocations": ["loc-babylon", "loc-mari"] },
-        { "id": "canaan", "name": "Kanaan", "description": "Kanaan przed i obok Izraela: kananejskie miasta-państwa, władza Egiptu, upadek epoki brązu i ludy opisane w Biblii (Amoryci, Jebusyci i inni).", "relatedLocations": ["loc-hazor", "loc-megiddo", "loc-lachish", "loc-gezer", "loc-jericho", "loc-jerusalem"] },
-        { "id": "israelites", "name": "Izraelici i Judejczycy (ślady obecności)", "description": "Ślady obecności Izraelitów i Judejczyków w źródłach i wykopaliskach: od steli Merneptaha i osad wyżynnych po inskrypcje, pieczęcie i listy z końca królestwa Judy.", "relatedLocations": ["loc-samaria", "loc-jerusalem", "loc-lachish", "loc-arad", "loc-shechem"] },
-        { "id": "philistines", "name": "Filistyni", "description": "Filistyni, jeden z Ludów Morza, osiedleni w pięciu miastach na wybrzeżu południowym (Pentapolis). Główni rywale Izraela w czasach sędziów i pierwszych królów.", "relatedLocations": ["loc-gaza", "loc-ashkelon", "loc-ashdod", "loc-gath", "loc-ekron"] },
+        { "id": "canaan", "name": "Kanaan", "description": "Kanaan przed i obok Izraela: kananejskie miasta-państwa, władza Egiptu, upadek epoki brązu i ludy opisane w Biblii (Amoryci, Jebusyci i inni).", "relatedLocations": ["arch-site-hazor", "arch-site-megiddo", "arch-site-lachish", "ev-gezer-gate", "ev-jericho", "loc-jerusalem"] },
+        { "id": "israelites", "name": "Izraelici i Judejczycy (ślady obecności)", "description": "Ślady obecności Izraelitów i Judejczyków w źródłach i wykopaliskach: od steli Merneptaha i osad wyżynnych po inskrypcje, pieczęcie i listy z końca królestwa Judy.", "relatedLocations": ["arch-site-samaria", "loc-jerusalem", "arch-site-lachish", "arch-site-arad", "ev-shechem"] },
+        { "id": "philistines", "name": "Filistyni", "description": "Filistyni, jeden z Ludów Morza, osiedleni w pięciu miastach na wybrzeżu południowym (Pentapolis). Główni rywale Izraela w czasach sędziów i pierwszych królów.", "relatedLocations": ["loc-gaza", "arch-site-ashkelon", "loc-ashdod", "arch-site-gath", "arch-site-ekron"] },
         { "id": "phoenicia", "name": "Fenicja", "description": "Fenickie miasta-porty (Tyr, Sydon, Byblos), handel, żegluga i alfabet. Hiram z Tyru dostarcza materiały do budowy Świątyni Salomona.", "relatedLocations": ["loc-tyre", "loc-sidon", "loc-byblos"] },
         { "id": "arameans", "name": "Aramejczycy", "description": "Królestwa aramejskie (Aram-Damaszek, Hamat), sąsiedzi i rywale Izraela; język aramejski stał się z czasem językiem dyplomacji i życia codziennego.", "relatedLocations": ["loc-damascus", "loc-hamath"] },
-        { "id": "transjordan", "name": "Edom, Moab i Ammon", "description": "Edom, Moab i Ammon, królestwa na wschód i południe od Jordanu i Morza Martwego, znane z Biblii i z inskrypcji (stela Meszy).", "relatedLocations": ["loc-dibon", "loc-rabbath-ammon", "loc-bozrah"] },
-        { "id": "levant", "name": "Syria (Ebla, Ugarit)", "description": "Ebla, Ugarit i inne ośrodki Syrii, których teksty pomagają zrozumieć świat kananejski i język hebrajski.", "relatedLocations": ["loc-ebla", "loc-ugarit"] },
+        { "id": "transjordan", "name": "Edom, Moab i Ammon", "description": "Edom, Moab i Ammon, królestwa na wschód i południe od Jordanu i Morza Martwego, znane z Biblii i z inskrypcji (stela Meszy).", "relatedLocations": ["loc-dibon", "loc-rabbath-ammon", "arch-site-bozrah"] },
+        { "id": "levant", "name": "Syria (Ebla, Ugarit)", "description": "Ebla, Ugarit i inne ośrodki Syrii, których teksty pomagają zrozumieć świat kananejski i język hebrajski.", "relatedLocations": ["loc-ebla", "arch-site-ugarit"] },
         { "id": "persia", "name": "Persja", "description": "Imperium Achemenidów od Cyrusa do Aleksandra; władcy, którzy zakończyli wygnanie babilońskie i rządzili Judą jako prowincją.", "relatedLocations": ["loc-pasargadae", "loc-susa", "loc-persepolis"] },
         { "id": "greece", "name": "Grecja i hellenizm", "description": "Grecja klasyczna, podboje Aleksandra i państwa hellenistyczne (Ptolemeusze, Seleucydzi); tło powstania machabejskiego i przekładu Septuaginty.", "relatedLocations": ["loc-athens", "loc-alexandria", "loc-antioch"] },
         { "id": "rome", "name": "Rzym", "description": "Republika Rzymska i wejście Rzymu na Bliski Wschód; w 63 p.n.e. Pompejusz zajmuje Jerozolimę.", "relatedLocations": [] }
@@ -45,12 +45,12 @@
       "id": "biblical", "name": "Historia biblijna", "color": "#1f3d38",
       "rows": [
         { "id": "primeval", "name": "Początki świata", "description": "Rdz 1–11: stworzenie, upadek, potop i wieża Babel. Opowieści o początkach, poza ścisłą chronologią.", "relatedLocations": ["loc-babylon"] },
-        { "id": "patriarchs", "name": "Patriarchowie", "description": "Dzieje Abrahama, Izaaka i Jakuba (Rdz 12–36): powołanie, obietnica ziemi i przymierze. Chronologia zależy od przyjętej metody.", "relatedLocations": ["loc-ur", "loc-haran", "loc-hebron", "loc-bethel"] },
+        { "id": "patriarchs", "name": "Patriarchowie", "description": "Dzieje Abrahama, Izaaka i Jakuba (Rdz 12–36): powołanie, obietnica ziemi i przymierze. Chronologia zależy od przyjętej metody.", "relatedLocations": ["arch-site-ur", "loc-haran", "loc-hebron", "loc-bethel"] },
         { "id": "exodus", "name": "Egipt i Wyjście", "description": "Józef w Egipcie, pobyt Izraelitów, niewola, Mojżesz i wyjście. Data wyjścia: XV w. (wczesna) albo XIII w. p.n.e. (późna).", "relatedLocations": ["loc-pi-ramesses", "loc-memphis", "loc-sinai"] },
         { "id": "wandering", "name": "Wędrówka po pustyni", "description": "Przymierze na Synaju i czterdzieści lat wędrówki przez pustynię aż do progu Ziemi Obiecanej.", "relatedLocations": ["loc-sinai", "loc-kadesh-barnea"] },
-        { "id": "judges", "name": "Podbój i Sędziowie", "description": "Wejście do Kanaanu pod wodzą Jozuego i czasy plemiennych przywódców, przed powstaniem monarchii.", "relatedLocations": ["loc-jericho", "loc-shiloh", "loc-megiddo"] },
+        { "id": "judges", "name": "Podbój i Sędziowie", "description": "Wejście do Kanaanu pod wodzą Jozuego i czasy plemiennych przywódców, przed powstaniem monarchii.", "relatedLocations": ["ev-jericho", "loc-shiloh", "arch-site-megiddo"] },
         { "id": "monarchy", "name": "Królestwo zjednoczone", "description": "Królestwo zjednoczone pod Saulem, Dawidem i Salomonem; Jerozolima stolicą, budowa Pierwszej Świątyni.", "relatedLocations": ["loc-jerusalem", "loc-gibeah", "loc-hebron"] },
-        { "id": "divided", "name": "Królestwo podzielone", "description": "Dwa królestwa: Izrael (do 722) i Juda (do 586). Prorocy, asyryjskie zagrożenie, reformy Ezechiasza i Jozjasza.", "relatedLocations": ["loc-samaria", "loc-jerusalem", "loc-lachish"] },
+        { "id": "divided", "name": "Królestwo podzielone", "description": "Dwa królestwa: Izrael (do 722) i Juda (do 586). Prorocy, asyryjskie zagrożenie, reformy Ezechiasza i Jozjasza.", "relatedLocations": ["arch-site-samaria", "loc-jerusalem", "arch-site-lachish"] },
         { "id": "exile", "name": "Wygnanie", "description": "Zburzenie Jerozolimy i Świątyni, deportacje do Babilonii i życie wspólnoty na obczyźnie.", "relatedLocations": ["loc-jerusalem", "loc-babylon"] },
         { "id": "return", "name": "Powrót z wygnania", "description": "Edykt Cyrusa, powrót wygnańców, odbudowa Świątyni oraz misje Ezdrasza i Nehemiasza w imperium perskim.", "relatedLocations": ["loc-jerusalem", "loc-susa"] },
         { "id": "maccabean", "name": "Powstanie machabejskie", "description": "Prześladowanie za Antiocha IV, powstanie Machabeuszy i niepodległe państwo Hasmoneuszów.", "relatedLocations": ["loc-jerusalem"] },
@@ -66,12 +66,12 @@
         { "id": "f-wandering", "name": "Wędrówka po pustyni", "description": "Powstawanie Księgi Kapłańskiej, Liczb i Powtórzonego Prawa; źródło kapłańskie i deuteronomistyczne.", "relatedLocations": ["loc-jerusalem", "loc-babylon"] },
         { "id": "f-judges", "name": "Podbój i Sędziowie", "description": "Powstawanie Księgi Jozuego, Sędziów i Rut: starsze tradycje plemienne ujęte przez deuteronomistów.", "relatedLocations": ["loc-bethel", "loc-jerusalem"] },
         { "id": "f-monarchy", "name": "Królestwo zjednoczone", "description": "Powstawanie ksiąg Samuela, Kronik oraz zbiorów mądrościowych i psalmów przypisywanych Dawidowi i Salomonowi.", "relatedLocations": ["loc-jerusalem"] },
-        { "id": "f-divided", "name": "Królestwo podzielone", "description": "Powstawanie Ksiąg Królewskich, Kronik i ksiąg prorockich VIII–VII w. (Iz, Jr, Oz, Am, Mi, Na, Ha, So).", "relatedLocations": ["loc-jerusalem", "loc-samaria"] },
+        { "id": "f-divided", "name": "Królestwo podzielone", "description": "Powstawanie Ksiąg Królewskich, Kronik i ksiąg prorockich VIII–VII w. (Iz, Jr, Oz, Am, Mi, Na, Ha, So).", "relatedLocations": ["loc-jerusalem", "arch-site-samaria"] },
         { "id": "f-exile", "name": "Wygnanie", "description": "Powstawanie literatury wygnania: Ezechiel, Lamentacje, Daniel, Abdiasz oraz redakcja wcześniejszych dzieł.", "relatedLocations": ["loc-babylon", "loc-jerusalem"] },
         { "id": "f-return", "name": "Powrót z wygnania", "description": "Powstawanie ksiąg okresu perskiego: Ezdrasz, Nehemiasz, Estera, Aggeusz, Zachariasz, Malachiasz, Joel i redakcja Tory.", "relatedLocations": ["loc-jerusalem", "loc-susa"] },
         { "id": "f-maccabean", "name": "Powstanie machabejskie", "description": "Powstawanie ksiąg Machabejskich i Syracha oraz końcowa redakcja Daniela.", "relatedLocations": ["loc-jerusalem", "loc-alexandria"] },
         { "id": "f-roman-period", "name": "Początki panowania rzymskiego", "description": "Powstawanie Księgi Mądrości napisanej po grecku w Aleksandrii.", "relatedLocations": ["loc-alexandria"] },
-        { "id": "f-canon", "name": "Kanon i przekłady", "description": "Kształtowanie kanonu hebrajskiego (Tora, Prorocy, Pisma) oraz Septuaginta.", "relatedLocations": ["loc-jerusalem", "loc-alexandria", "loc-qumran"] }
+        { "id": "f-canon", "name": "Kanon i przekłady", "description": "Kształtowanie kanonu hebrajskiego (Tora, Prorocy, Pisma) oraz Septuaginta.", "relatedLocations": ["loc-jerusalem", "loc-alexandria", "arch-site-qumran"] }
       ]
     }
   ],
@@ -90,7 +90,7 @@
       "description": "Hipotetyczna warstwa używająca określenia Elohim, wiązana z Królestwem Izraela (północnym) i prorokami północy.",
       "historicalSignificance": "Po upadku Samarii (722 p.n.e.) tradycje północy miały trafić do Judy i zostać połączone z J.",
       "biblicalSignificance": "Przypisuje mu się m.in. ofiarowanie Izaaka (Rdz 22) i część opowieści o Józefie.",
-      "culture": "Izrael północny", "language": "hebrajski", "relatedLocations": ["loc-samaria", "loc-bethel"], "relatedEvents": ["bib-kingdom-israel", "bib-fall-samaria", "src-j"], "references": ["wellhausen", "schmid-literary", "Rdz 22"] },
+      "culture": "Izrael północny", "language": "hebrajski", "relatedLocations": ["arch-site-samaria", "loc-bethel"], "relatedEvents": ["bib-kingdom-israel", "bib-fall-samaria", "src-j"], "references": ["wellhausen", "schmid-literary", "Rdz 22"] },
     { "id": "src-d", "name": "Źródło D (deuteronomista)", "type": "source", "category": "f-sources", "startYear": -650, "endYear": -586, "confidence": "probable",
       "description": "Warstwa Księgi Powtórzonego Prawa, wiązana z reformą kultu za Jozjasza (ok. 622 p.n.e.) i z późniejszą Historią deuteronomistyczną.",
       "historicalSignificance": "Jedno z najpowszechniej przyjmowanych punktów zakotwiczenia: Księga Prawa znaleziona w Świątyni (2 Krl 22).",
@@ -120,6 +120,6 @@
     { "id": "canon-writings", "name": "Uznanie Pism (Ketuwim)", "type": "canon", "category": "f-canon", "startYear": -100, "endYear": 0, "confidence": "disputed",
       "description": "Trzeci człon kanonu hebrajskiego krystalizował się najdłużej; granice zbioru były płynne jeszcze długo po zakończeniu okresu starożytnego Izraela.",
       "historicalSignificance": "Dawna teza o 'soborze w Jamnii' jest dziś w dużej mierze kwestionowana.",
-      "relatedLocations": ["loc-jerusalem", "loc-qumran"], "relatedEvents": ["canon-prophets", "arch-dss", "septuagint"], "references": ["tov-textual"] }
+      "relatedLocations": ["loc-jerusalem", "arch-site-qumran"], "relatedEvents": ["canon-prophets", "arch-dss", "septuagint"], "references": ["tov-textual"] }
   ]
 }
