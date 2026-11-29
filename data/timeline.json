@@ -1,6 +1,8 @@
 {
   "_comment": "Konfiguracja osi czasu (grupy i wiersze) + rekordy, które nie mają własnego pliku (tradycje tekstowe, tłumaczenia, etapy kanonizacji). Rekord trafia do wiersza, którego 'id' równa się jego polu 'category'. Lata p.n.e. są ujemne (-586 = 586 p.n.e.).",
   "range": { "min": -3500, "max": 0 },
+  "narrativeFiles": ["rdz"],
+  "formationFiles": ["pentateuch", "historical", "wisdom", "prophets", "canon"],
   "presets": [
     { "label": "Wszystko", "from": -3500, "to": 0, "title": "Cały zakres: 3500 p.n.e. – 0" },
     { "label": "Brąz", "from": -3300, "to": -1200, "group": "Historia", "title": "Epoka brązu: 3300–1200 p.n.e." },
@@ -23,103 +25,89 @@
     {
       "id": "political", "name": "Historia", "color": "#3a4554",
       "rows": [
-        { "id": "mesopotamia", "name": "Sumer i Akad", "description": "Pierwsze miasta-państwa świata (Ur, Uruk, Nippur), pismo klinowe, imperium akadyjskie i III dynastia z Ur. Kultura, w której osadzone są początki Biblii (Rdz 1–11, Ur Abrahama).", "relatedLocations": ["arch-site-ur", "loc-uruk", "loc-nippur"] },
-        { "id": "egypt", "name": "Egipt", "description": "Starożytny Egipt od Starego do Późnego Państwa wraz z jego kulturą, językiem i znaleziskami. W Biblii kraj pobytu Józefa i niewoli, a w epoce brązu władca Kanaanu.", "relatedLocations": ["loc-memphis", "loc-thebes", "loc-pi-ramesses", "loc-amarna", "loc-elephantine"] },
-        { "id": "hittites", "name": "Hetyci", "description": "Państwo Hetytów z Anatolii (Hattusa), rywal Egiptu w epoce późnego brązu. Biblijni Hetyci tylko częściowo odpowiadają temu państwu.", "relatedLocations": ["arch-site-hattusa", "arch-site-ugarit"] },
-        { "id": "mitanni", "name": "Mitanni", "description": "Państwo Hurytów w północnej Mezopotamii (XV–XIII w. p.n.e.), potęga w czasach Amarny.", "relatedLocations": ["loc-haran"] },
-        { "id": "assyria", "name": "Asyria", "description": "Asyria od okresu staroasyryjskiego po imperium nowoasyryjskie, które zniszczyło królestwo Izraela (722) i zagroziło Judzie (701).", "relatedLocations": ["loc-assur", "loc-nineveh"] },
-        { "id": "babylonia", "name": "Babilonia", "description": "Babilonia od Hammurabiego po imperium nowobabilońskie, które zburzyło Jerozolimę (586) i deportowało elity Judy.", "relatedLocations": ["loc-babylon", "loc-mari"] },
-        { "id": "canaan", "name": "Kanaan", "description": "Kanaan przed i obok Izraela: kananejskie miasta-państwa, władza Egiptu, upadek epoki brązu i ludy opisane w Biblii (Amoryci, Jebusyci i inni).", "relatedLocations": ["arch-site-hazor", "arch-site-megiddo", "arch-site-lachish", "ev-gezer-gate", "ev-jericho", "loc-jerusalem"] },
-        { "id": "israelites", "name": "Izraelici i Judejczycy (ślady obecności)", "description": "Ślady obecności Izraelitów i Judejczyków w źródłach i wykopaliskach: od steli Merneptaha i osad wyżynnych po inskrypcje, pieczęcie i listy z końca królestwa Judy.", "relatedLocations": ["arch-site-samaria", "loc-jerusalem", "arch-site-lachish", "arch-site-arad", "ev-shechem"] },
-        { "id": "philistines", "name": "Filistyni", "description": "Filistyni, jeden z Ludów Morza, osiedleni w pięciu miastach na wybrzeżu południowym (Pentapolis). Główni rywale Izraela w czasach sędziów i pierwszych królów.", "relatedLocations": ["loc-gaza", "arch-site-ashkelon", "loc-ashdod", "arch-site-gath", "arch-site-ekron"] },
-        { "id": "phoenicia", "name": "Fenicja", "description": "Fenickie miasta-porty (Tyr, Sydon, Byblos), handel, żegluga i alfabet. Hiram z Tyru dostarcza materiały do budowy Świątyni Salomona.", "relatedLocations": ["loc-tyre", "loc-sidon", "loc-byblos"] },
-        { "id": "arameans", "name": "Aramejczycy", "description": "Królestwa aramejskie (Aram-Damaszek, Hamat), sąsiedzi i rywale Izraela; język aramejski stał się z czasem językiem dyplomacji i życia codziennego.", "relatedLocations": ["loc-damascus", "loc-hamath"] },
-        { "id": "transjordan", "name": "Edom, Moab i Ammon", "description": "Edom, Moab i Ammon, królestwa na wschód i południe od Jordanu i Morza Martwego, znane z Biblii i z inskrypcji (stela Meszy).", "relatedLocations": ["loc-dibon", "loc-rabbath-ammon", "arch-site-bozrah"] },
-        { "id": "levant", "name": "Syria (Ebla, Ugarit)", "description": "Ebla, Ugarit i inne ośrodki Syrii, których teksty pomagają zrozumieć świat kananejski i język hebrajski.", "relatedLocations": ["loc-ebla", "arch-site-ugarit"] },
-        { "id": "persia", "name": "Persja", "description": "Imperium Achemenidów od Cyrusa do Aleksandra; władcy, którzy zakończyli wygnanie babilońskie i rządzili Judą jako prowincją.", "relatedLocations": ["loc-pasargadae", "loc-susa", "loc-persepolis"] },
-        { "id": "greece", "name": "Grecja i hellenizm", "description": "Grecja klasyczna, podboje Aleksandra i państwa hellenistyczne (Ptolemeusze, Seleucydzi); tło powstania machabejskiego i przekładu Septuaginty.", "relatedLocations": ["loc-athens", "loc-alexandria", "loc-antioch"] },
-        { "id": "rome", "name": "Rzym", "description": "Republika Rzymska i wejście Rzymu na Bliski Wschód; w 63 p.n.e. Pompejusz zajmuje Jerozolimę.", "relatedLocations": [] }
+        { "id": "egypt", "name": "Egipt", "description": "Starożytny Egipt od zjednoczenia kraju (ok. 3100 p.n.e.) po podbój Aleksandra: okresy wczesnodynastyczny, Stare, Średnie i Nowe Państwo, rozdzielone okresami przejściowymi, władcy obcy (Hyksosi, Libijczycy, Kuszyci, Persowie) i Egipt hellenistyczny. W Biblii kraj pobytu Józefa i niewoli, a w epoce brązu władca Kanaanu; później sojusznik i zagrożenie dla Izraela i Judy. Kultura egipska (hieroglify, maat, wylew Nilu) i język egipski są opisane przy poszczególnych państwach.", "relatedLocations": ["loc-memphis", "loc-thebes", "loc-pi-ramesses", "loc-amarna", "loc-elephantine"] },
+        { "id": "levant", "name": "Lewant i Anatolia", "description": "Kanaan, Syria i południowa Anatolia: miasta-państwa kananejskie, Hetyci, Filistyni, Fenicjanie, Aramejczycy, królestwa Zajordania oraz ślady obecności Izraelitów i Judejczyków. Region leżał między Egiptem a Mezopotamią, więc przez całe dzieje był polem rywalizacji imperiów. Podpis na pasku (region) wskazuje, o jaki naród lub państwo chodzi.", "relatedLocations": ["arch-site-hazor", "arch-site-megiddo", "arch-site-lachish", "ev-gezer-gate", "ev-jericho", "loc-jerusalem", "arch-site-samaria", "arch-site-arad", "ev-shechem", "loc-gaza", "arch-site-ashkelon", "loc-ashdod", "arch-site-gath", "arch-site-ekron", "loc-tyre", "loc-sidon", "loc-byblos", "loc-damascus", "loc-hamath", "loc-dibon", "loc-rabbath-ammon", "arch-site-bozrah", "loc-ebla", "arch-site-ugarit", "arch-site-hattusa"] },
+        { "id": "mesopotamia", "name": "Mezopotamia i Persja", "description": "Kraina między Eufratem a Tygrysem i jej dziedzice: Sumer i Akad, Asyria, Babilonia, Mitanni oraz imperium perskie, które objęło cały Bliski Wschód. Stąd pochodzi Abraham, tu stała wieża Babel, tu wygnano Judejczyków i stąd Cyrus pozwolił im wrócić. Podpis na pasku (region) wskazuje państwo lub okres.", "relatedLocations": ["arch-site-ur", "loc-uruk", "loc-nippur", "loc-haran", "loc-assur", "loc-nineveh", "loc-babylon", "loc-mari", "loc-pasargadae", "loc-susa", "loc-persepolis"] },
+        { "id": "greece", "name": "Grecja i hellenizm", "description": "Świat grecki od epoki mykeńskiej, przez Grecję klasyczną i podboje Aleksandra po państwa hellenistyczne (Ptolemeusze, Seleucydzi); tło powstania machabejskiego i przekładu Septuaginty. Zawiera też greckojęzyczną kulturę hellenistyczną i język grecki.", "relatedLocations": ["loc-athens", "loc-alexandria", "loc-antioch"] },
+        { "id": "rome", "name": "Rzym", "description": "Rzym od królów i Republiki po Cesarstwo; wejście Rzymu na Bliski Wschód, w 63 p.n.e. Pompejusz zajmuje Jerozolimę, a Senat czyni Heroda królem Judei.", "relatedLocations": [] }
       ]
     },
     {
-      "id": "biblical", "name": "Historia biblijna", "color": "#1f3d38",
+      "id": "bk-pentateuch", "name": "Pięcioksiąg", "color": "#1f3d38",
       "rows": [
-        { "id": "primeval", "name": "Początki świata", "description": "Rdz 1–11: stworzenie, upadek, potop i wieża Babel. Opowieści o początkach, poza ścisłą chronologią.", "relatedLocations": ["loc-babylon"] },
-        { "id": "patriarchs", "name": "Patriarchowie", "description": "Dzieje Abrahama, Izaaka i Jakuba (Rdz 12–36): powołanie, obietnica ziemi i przymierze. Chronologia zależy od przyjętej metody.", "relatedLocations": ["arch-site-ur", "loc-haran", "loc-hebron", "loc-bethel"] },
-        { "id": "exodus", "name": "Egipt i Wyjście", "description": "Józef w Egipcie, pobyt Izraelitów, niewola, Mojżesz i wyjście. Data wyjścia: XV w. (wczesna) albo XIII w. p.n.e. (późna).", "relatedLocations": ["loc-pi-ramesses", "loc-memphis", "loc-sinai"] },
-        { "id": "wandering", "name": "Wędrówka po pustyni", "description": "Przymierze na Synaju i czterdzieści lat wędrówki przez pustynię aż do progu Ziemi Obiecanej.", "relatedLocations": ["loc-sinai", "loc-kadesh-barnea"] },
-        { "id": "judges", "name": "Podbój i Sędziowie", "description": "Wejście do Kanaanu pod wodzą Jozuego i czasy plemiennych przywódców, przed powstaniem monarchii.", "relatedLocations": ["ev-jericho", "loc-shiloh", "arch-site-megiddo"] },
-        { "id": "monarchy", "name": "Królestwo zjednoczone", "description": "Królestwo zjednoczone pod Saulem, Dawidem i Salomonem; Jerozolima stolicą, budowa Pierwszej Świątyni.", "relatedLocations": ["loc-jerusalem", "loc-gibeah", "loc-hebron"] },
-        { "id": "divided", "name": "Królestwo podzielone", "description": "Dwa królestwa: Izrael (do 722) i Juda (do 586). Prorocy, asyryjskie zagrożenie, reformy Ezechiasza i Jozjasza.", "relatedLocations": ["arch-site-samaria", "loc-jerusalem", "arch-site-lachish"] },
-        { "id": "exile", "name": "Wygnanie", "description": "Zburzenie Jerozolimy i Świątyni, deportacje do Babilonii i życie wspólnoty na obczyźnie.", "relatedLocations": ["loc-jerusalem", "loc-babylon"] },
-        { "id": "return", "name": "Powrót z wygnania", "description": "Edykt Cyrusa, powrót wygnańców, odbudowa Świątyni oraz misje Ezdrasza i Nehemiasza w imperium perskim.", "relatedLocations": ["loc-jerusalem", "loc-susa"] },
-        { "id": "maccabean", "name": "Powstanie machabejskie", "description": "Prześladowanie za Antiocha IV, powstanie Machabeuszy i niepodległe państwo Hasmoneuszów.", "relatedLocations": ["loc-jerusalem"] },
-        { "id": "roman-period", "name": "Początki panowania rzymskiego", "description": "Początek wpływów rzymskich w Judei: Pompejusz w Jerozolimie (63 p.n.e.) i Herod Wielki.", "relatedLocations": ["loc-jerusalem"] }
+        { "id": "bk-rdz", "name": "Księga Rodzaju", "description": "Początki świata i ludzkości (Rdz 1–11) oraz dzieje Abrahama, Izaaka, Jakuba i Józefa (Rdz 12–50). Datowanie narracji jest umowne; rozdziały 1–11 leżą poza skalą historyczną.", "relatedLocations": ["arch-site-ur", "loc-haran", "loc-hebron", "loc-bethel", "route-abraham"] },
+        { "id": "bk-wj", "name": "Księga Wyjścia", "description": "Niewola w Egipcie, powołanie Mojżesza, plagi, wyjście i zawarcie przymierza na Synaju wraz z Dekalogiem.", "relatedLocations": ["loc-pi-ramesses", "loc-sinai", "route-exodus"] },
+        { "id": "bk-kpl", "name": "Księga Kapłańska", "description": "Prawa kultowe i kapłańskie przekazane u stóp Synaju: ofiary, czystość rytualna, Kodeks Świętości.", "relatedLocations": ["loc-sinai"] },
+        { "id": "bk-lb", "name": "Księga Liczb", "description": "Spis ludu i czterdzieści lat wędrówki przez pustynię aż do progu Ziemi Obiecanej.", "relatedLocations": ["loc-sinai", "loc-kadesh-barnea", "route-exodus"] },
+        { "id": "bk-pwt", "name": "Księga Powtórzonego Prawa", "description": "Pożegnalne mowy Mojżesza w Moabie: odnowienie przymierza i prawo, które ukształtowało teologię późniejszych ksiąg historycznych.", "relatedLocations": ["ev-jericho"] }
+      ]
+    },
+    {
+      "id": "bk-historical", "name": "Księgi historyczne", "color": "#2c5a6b",
+      "rows": [
+        { "id": "bk-joz", "name": "Księga Jozuego", "description": "Wejście do Kanaanu, zdobycie Jerycha i podział ziemi między pokolenia. Archeologia wskazuje na bardziej stopniowy proces osiedlania się.", "relatedLocations": ["ev-jericho", "arch-site-hazor"] },
+        { "id": "bk-sdz", "name": "Księga Sędziów", "description": "Okres plemiennych przywódców (Debora, Gedeon, Samson) i powtarzający się cykl odstępstwa, ucisku i wyzwolenia.", "relatedLocations": ["loc-shiloh", "arch-site-megiddo"] },
+        { "id": "bk-rt", "name": "Księga Rut", "description": "Opowieść o Moabitce Rut, która dołącza do Izraela; jej prawnuk będzie królem Dawidem.", "relatedLocations": ["loc-bethlehem"] },
+        { "id": "bk-1sm", "name": "1 Księga Samuela", "description": "Powołanie Samuela, pojawienie się monarchii, panowanie Saula i wzrost Dawida.", "relatedLocations": ["loc-shiloh", "loc-gibeah", "loc-bethlehem"] },
+        { "id": "bk-2sm", "name": "2 Księga Samuela", "description": "Dawid królem Judy, potem całego Izraela; Jerozolima stolicą; obietnica dynastii.", "relatedLocations": ["loc-hebron", "loc-jerusalem"] },
+        { "id": "bk-1krl", "name": "1 Księga Królewska", "description": "Salomon i budowa Świątyni, podział królestwa po jego śmierci oraz działalność Eliasza.", "relatedLocations": ["loc-jerusalem", "arch-site-samaria", "arch-site-megiddo", "arch-site-hazor", "ev-gezer-gate"] },
+        { "id": "bk-2krl", "name": "2 Księga Królewska", "description": "Dzieje obu królestw do upadku Samarii (722) i Jerozolimy (586) oraz wzmianka o uwolnieniu Joachina w Babilonie.", "relatedLocations": ["arch-site-samaria", "loc-jerusalem", "arch-site-lachish", "loc-nineveh", "loc-babylon"] },
+        { "id": "bk-1krn", "name": "1 Księga Kronik", "description": "Rodowody od Adama i dzieje Dawida z perspektywy kapłańskiej, napisane po wygnaniu.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-2krn", "name": "2 Księga Kronik", "description": "Salomon, Świątynia i dzieje Judy aż do edyktu Cyrusa kończącego wygnanie.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-ezd", "name": "Księga Ezdrasza", "description": "Powrót wygnańców, odbudowa Świątyni i misja kapłana Ezdrasza. Chronologia jego przybycia jest sporna.", "relatedLocations": ["loc-jerusalem", "loc-babylon"] },
+        { "id": "bk-ne", "name": "Księga Nehemiasza", "description": "Odbudowa murów Jerozolimy pod kierunkiem namiestnika Nehemiasza i odnowienie wspólnoty wokół Tory.", "relatedLocations": ["loc-jerusalem", "loc-susa"] },
+        { "id": "bk-tb", "name": "Księga Tobiasza", "description": "Opowieść rodzinna o izraelskich zesłańcach w Niniwie, pobożności i opiece Bożej. Utwór ma charakter literacki, jego datowanie jest umowne.", "relatedLocations": ["loc-nineveh"] },
+        { "id": "bk-jdt", "name": "Księga Judyty", "description": "Opowieść o wdowie, która ratuje miasto przed wodzem wroga. Tło historyczne jest celowo zmieszane; to utwór o charakterze historycznej powieści.", "relatedLocations": ["loc-nineveh", "loc-jerusalem"] },
+        { "id": "bk-est", "name": "Księga Estery", "description": "Żydówka Estera zostaje królową Persji i ratuje swój lud; podstawa święta Purim.", "relatedLocations": ["loc-susa"] },
+        { "id": "bk-1mch", "name": "1 Księga Machabejska", "description": "Prześladowania za Antiocha IV, powstanie Matatiasza i Judy oraz początki dynastii hasmonejskiej.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-2mch", "name": "2 Księga Machabejska", "description": "Teologiczna relacja o powstaniu i oczyszczeniu Świątyni; ważna dla nauki o zmartwychwstaniu i modlitwie za zmarłych.", "relatedLocations": ["loc-jerusalem"] }
+      ]
+    },
+    {
+      "id": "bk-wisdom", "name": "Księgi mądrościowe", "color": "#5c6b2a",
+      "rows": [
+        { "id": "bk-hi", "name": "Księga Hioba", "description": "Dramat niezasłużonego cierpienia sprawiedliwego. Akcja umieszczona jest w czasach patriarchalnych, sam utwór powstał znacznie później.", "relatedLocations": [] },
+        { "id": "bk-ps", "name": "Księga Psalmów", "description": "Sto pięćdziesiąt modlitw i pieśni kultu Izraela; tradycja łączy zbiór z Dawidem, ale powstawał przez wiele stuleci.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-prz", "name": "Księga Przysłów", "description": "Zbiory porzekadeł i nauk życiowych przypisywane Salomonowi i mędrcom dworskim.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-koh", "name": "Księga Koheleta", "description": "Refleksja nad przemijaniem i sensem życia; tradycja wiąże autora z Salomonem, badacze datują tekst na okres perski lub hellenistyczny.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-pnp", "name": "Pieśń nad Pieśniami", "description": "Poemat o miłości oblubieńca i oblubienicy, w tradycji czytany także jako obraz przymierza Boga z ludem.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-mdr", "name": "Księga Mądrości", "description": "Pochwała Mądrości napisana po grecku, zapewne w Aleksandrii; księga deuterokanoniczna bliska Septuagincie.", "relatedLocations": ["loc-alexandria"] },
+        { "id": "bk-syr", "name": "Mądrość Syracha", "description": "Zbiór nauk mędrca Jezusa syna Syracha z Jerozolimy; przekład wnuka na grecki powstał po 132 p.n.e.", "relatedLocations": ["loc-jerusalem"] }
+      ]
+    },
+    {
+      "id": "bk-prophets", "name": "Księgi prorockie", "color": "#7b5a86",
+      "rows": [
+        { "id": "bk-iz", "name": "Księga Izajasza", "description": "Prorok Jerozolimy i jego uczniowie: sąd, wygnanie i pocieszenie, pieśni o Słudze Pańskim. Rozdziały 40–55 zwykle łączy się z czasem wygnania.", "relatedLocations": ["loc-jerusalem", "loc-babylon"] },
+        { "id": "bk-jr", "name": "Księga Jeremiasza", "description": "Prorok ostatnich dziesięcioleci Judy: wezwanie do nawrócenia, zapowiedź upadku Jerozolimy i nowego przymierza.", "relatedLocations": ["loc-jerusalem", "loc-babylon"] },
+        { "id": "bk-lm", "name": "Lamentacje", "description": "Pięć lamentacji nad zburzoną Jerozolimą; tradycja wiąże je z Jeremiaszem.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-ba", "name": "Księga Barucha", "description": "Modlitwa pokutna, pochwała mądrości i pocieszenie wygnańców. Księga deuterokanoniczna dołączona do Jeremiasza.", "relatedLocations": ["loc-babylon"] },
+        { "id": "bk-ez", "name": "Księga Ezechiela", "description": "Prorok-kapłan wśród zesłańców w Babilonii: wizje chwały Pana, sąd nad Jerozolimą i nadzieja odnowy.", "relatedLocations": ["loc-babylon", "route-deportation-babylon"] },
+        { "id": "bk-dn", "name": "Księga Daniela", "description": "Opowieści z dworu babilońskiego i perskiego oraz wizje apokaliptyczne. Książka w obecnym kształcie powstała w czasach powstania machabejskiego (ok. 167–164 p.n.e.).", "relatedLocations": ["loc-babylon"] },
+        { "id": "bk-oz", "name": "Księga Ozeasza", "description": "Prorok królestwa północnego: wierność Boga porównana do miłości męża zdradzanego przez żonę.", "relatedLocations": ["arch-site-samaria"] },
+        { "id": "bk-jl", "name": "Księga Joela", "description": "Plaga szarańczy jako obraz dnia Pańskiego i zapowiedź wylania Ducha. Datowanie jest bardzo sporne; często umieszcza się je po wygnaniu.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-am", "name": "Księga Amosa", "description": "Pasterz z Tekoa występuje w królestwie północnym przeciw niesprawiedliwości społecznej.", "relatedLocations": ["arch-site-samaria", "loc-bethel"] },
+        { "id": "bk-ab", "name": "Księga Abdiasza", "description": "Najkrótsza księga prorocka: wyrocznia przeciw Edomowi po zburzeniu Jerozolimy.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-jon", "name": "Księga Jonasza", "description": "Opowieść o proroku posłanym do Niniwy i o miłosierdziu Boga wobec pogan. Akcja dzieje się za Jeroboama II, utwór powstał później.", "relatedLocations": ["loc-nineveh"] },
+        { "id": "bk-mi", "name": "Księga Micheasza", "description": "Prorok wiejskiej Judei: krytyka możnych i zapowiedź władcy z Betlejem.", "relatedLocations": ["loc-jerusalem", "arch-site-samaria"] },
+        { "id": "bk-na", "name": "Księga Nahuma", "description": "Wyrocznia o upadku Niniwy, stolicy Asyrii.", "relatedLocations": ["loc-nineveh"] },
+        { "id": "bk-ha", "name": "Księga Habakuka", "description": "Dialog proroka z Bogiem o sprawiedliwości wobec nadchodzącej potęgi Babilonu; „sprawiedliwy żyje przez wiarę”.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-so", "name": "Księga Sofoniasza", "description": "Zapowiedź dnia Pańskiego za czasów Jozjasza.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-ag", "name": "Księga Aggeusza", "description": "Zachęta do odbudowy Świątyni w drugim roku Dariusza.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-za", "name": "Księga Zachariasza", "description": "Wizje nocne i zapowiedzi mesjańskie z czasu odbudowy Świątyni.", "relatedLocations": ["loc-jerusalem"] },
+        { "id": "bk-ml", "name": "Księga Malachiasza", "description": "Ostatnia księga prorocka Starego Testamentu: spory o kult i wierność przymierzu po odbudowie Świątyni.", "relatedLocations": ["loc-jerusalem"] }
       ]
     },
     {
       "id": "formation", "name": "Powstawanie Biblii", "color": "#6e3f35",
       "rows": [
-        { "id": "f-sources", "name": "Źródła Pięcioksięgu i historii deuteronomistycznej", "description": "Hipotetyczne warstwy, z których ukształtował się Pięcioksiąg (J, E, D, P), tradycja ustna, redakcja Pięcioksięgu i historia deuteronomistyczna.", "relatedLocations": ["loc-jerusalem", "loc-bethel", "loc-babylon"] },
-        { "id": "f-patriarchs", "name": "Patriarchowie", "description": "Powstawanie tekstów związanych z czasami patriarchów: Księga Rodzaju i Księga Hioba. Etapy: tradycja ustna, spisanie i redakcja, z miejscem i autorami.", "relatedLocations": ["loc-jerusalem", "loc-bethel"] },
-        { "id": "f-exodus", "name": "Egipt i Wyjście", "description": "Powstawanie Księgi Wyjścia: źródła J, E i P, tradycje o Mojżeszu i przepisy o Namiocie.", "relatedLocations": ["loc-jerusalem"] },
-        { "id": "f-wandering", "name": "Wędrówka po pustyni", "description": "Powstawanie Księgi Kapłańskiej, Liczb i Powtórzonego Prawa; źródło kapłańskie i deuteronomistyczne.", "relatedLocations": ["loc-jerusalem", "loc-babylon"] },
-        { "id": "f-judges", "name": "Podbój i Sędziowie", "description": "Powstawanie Księgi Jozuego, Sędziów i Rut: starsze tradycje plemienne ujęte przez deuteronomistów.", "relatedLocations": ["loc-bethel", "loc-jerusalem"] },
-        { "id": "f-monarchy", "name": "Królestwo zjednoczone", "description": "Powstawanie ksiąg Samuela, Kronik oraz zbiorów mądrościowych i psalmów przypisywanych Dawidowi i Salomonowi.", "relatedLocations": ["loc-jerusalem"] },
-        { "id": "f-divided", "name": "Królestwo podzielone", "description": "Powstawanie Ksiąg Królewskich, Kronik i ksiąg prorockich VIII–VII w. (Iz, Jr, Oz, Am, Mi, Na, Ha, So).", "relatedLocations": ["loc-jerusalem", "arch-site-samaria"] },
-        { "id": "f-exile", "name": "Wygnanie", "description": "Powstawanie literatury wygnania: Ezechiel, Lamentacje, Daniel, Abdiasz oraz redakcja wcześniejszych dzieł.", "relatedLocations": ["loc-babylon", "loc-jerusalem"] },
-        { "id": "f-return", "name": "Powrót z wygnania", "description": "Powstawanie ksiąg okresu perskiego: Ezdrasz, Nehemiasz, Estera, Aggeusz, Zachariasz, Malachiasz, Joel i redakcja Tory.", "relatedLocations": ["loc-jerusalem", "loc-susa"] },
-        { "id": "f-maccabean", "name": "Powstanie machabejskie", "description": "Powstawanie ksiąg Machabejskich i Syracha oraz końcowa redakcja Daniela.", "relatedLocations": ["loc-jerusalem", "loc-alexandria"] },
-        { "id": "f-roman-period", "name": "Początki panowania rzymskiego", "description": "Powstawanie Księgi Mądrości napisanej po grecku w Aleksandrii.", "relatedLocations": ["loc-alexandria"] },
-        { "id": "f-canon", "name": "Kanon i przekłady", "description": "Kształtowanie kanonu hebrajskiego (Tora, Prorocy, Pisma) oraz Septuaginta.", "relatedLocations": ["loc-jerusalem", "loc-alexandria", "arch-site-qumran"] }
+        { "id": "f-pentateuch", "name": "Pięcioksiąg", "description": "Powstawanie Tory (Księga Rodzaju – Księga Powtórzonego Prawa): tradycje ustne i najstarsze zapisy, hipotetyczne źródła J, E, D i P oraz ostateczna redakcja Pięcioksięgu. Każdy pasek to jedna księga z etapami powstania (tradycja ustna, spisanie, redakcja).", "relatedLocations": ["loc-jerusalem", "loc-bethel", "loc-babylon"] },
+        { "id": "f-historical", "name": "Księgi historyczne", "description": "Powstawanie ksiąg od Jozuego do Machabejskich: historia deuteronomistyczna (Joz – 2 Krl), dzieło kronikarskie (1–2 Krn, Ezd, Ne), opowiadania (Rt, Tb, Jdt, Est) i księgi machabejskie.", "relatedLocations": ["loc-jerusalem", "loc-babylon", "loc-susa"] },
+        { "id": "f-wisdom", "name": "Księgi mądrościowe", "description": "Powstawanie ksiąg Hioba, Psalmów, Przysłów, Koheleta, Pieśni nad Pieśniami, Mądrości i Syracha: zbiory tradycyjnie przypisywane Dawidowi i Salomonowi, w rzeczywistości powstające od czasów monarchii po epokę hellenistyczną.", "relatedLocations": ["loc-jerusalem", "loc-alexandria"] },
+        { "id": "f-prophets", "name": "Księgi prorockie", "description": "Powstawanie ksiąg proroków większych i mniejszych oraz ksiąg towarzyszących (Lamentacje, Barucha): od Amosa i Ozeasza (VIII w. p.n.e.) po Malachiasza i Daniela (II w. p.n.e.); droga od mów proroków przez ich uczniów do ostatecznych redakcji.", "relatedLocations": ["loc-jerusalem", "loc-babylon", "arch-site-samaria"] },
+        { "id": "f-canon", "name": "Kanon, kodeksy i przekłady", "description": "Jak teksty stały się Pismem: uznanie Tory, Proroków i Pism, Septuaginta i inne przekłady, targumy, rękopisy z Qumran, później kodeksy oraz dzieje kanonu aż do Soboru Trydenckiego. Oś kończy się na roku 0, późniejsze wydarzenia są opisane w tekście.", "relatedLocations": ["loc-alexandria", "loc-jerusalem", "arch-site-qumran"] }
       ]
     }
   ],
-  "items": [
-    { "id": "src-oral", "name": "Tradycja ustna i wczesne zapisy", "type": "tradition", "category": "f-sources", "startYear": -1200, "endYear": -950, "confidence": "disputed",
-      "description": "Opowieści, pieśni, prawa i genealogie przekazywane ustnie, zanim złożyły się w większe dzieła pisane. Zakres dat jest umowny.",
-      "historicalSignificance": "Pokazuje, że teksty biblijne mają długą prehistorię przedliteracką.",
-      "biblicalSignificance": "Część poezji (np. Pieśń Debory, Sdz 5) bywa uznawana za jedne z najstarszych warstw tekstu.",
-      "relatedLocations": ["loc-shiloh", "loc-jerusalem"], "relatedEvents": ["bib-judges", "src-j"], "references": ["tov-textual", "Sdz 5"] },
-    { "id": "src-j", "name": "Źródło J (jahwista)", "type": "source", "category": "f-sources", "startYear": -950, "endYear": -850, "confidence": "disputed",
-      "description": "Hipotetyczna warstwa Pięcioksięgu używająca imienia JHWH od początku narracji. W klasycznej hipotezie dokumentalnej łączona z Judą i czasem monarchii.",
-      "historicalSignificance": "Datowanie jest silnie sporne; część badaczy przesuwa J na czas wygnania lub później, a część w ogóle odrzuca hipotezę dokumentalną.",
-      "biblicalSignificance": "Przypisuje mu się m.in. opowieści o Edenie, Kainie i Ablu, wieży Babel i powołaniu Abrahama.",
-      "culture": "Juda", "language": "hebrajski", "relatedLocations": ["loc-jerusalem", "loc-hebron"], "relatedEvents": ["bib-abraham", "bib-solomon", "src-e", "red-pentateuch"], "references": ["wellhausen", "schmid-literary", "Rdz 2–4"] },
-    { "id": "src-e", "name": "Źródło E (elohista)", "type": "source", "category": "f-sources", "startYear": -850, "endYear": -722, "confidence": "disputed",
-      "description": "Hipotetyczna warstwa używająca określenia Elohim, wiązana z Królestwem Izraela (północnym) i prorokami północy.",
-      "historicalSignificance": "Po upadku Samarii (722 p.n.e.) tradycje północy miały trafić do Judy i zostać połączone z J.",
-      "biblicalSignificance": "Przypisuje mu się m.in. ofiarowanie Izaaka (Rdz 22) i część opowieści o Józefie.",
-      "culture": "Izrael północny", "language": "hebrajski", "relatedLocations": ["arch-site-samaria", "loc-bethel"], "relatedEvents": ["bib-kingdom-israel", "bib-fall-samaria", "src-j"], "references": ["wellhausen", "schmid-literary", "Rdz 22"] },
-    { "id": "src-d", "name": "Źródło D (deuteronomista)", "type": "source", "category": "f-sources", "startYear": -650, "endYear": -586, "confidence": "probable",
-      "description": "Warstwa Księgi Powtórzonego Prawa, wiązana z reformą kultu za Jozjasza (ok. 622 p.n.e.) i z późniejszą Historią deuteronomistyczną.",
-      "historicalSignificance": "Jedno z najpowszechniej przyjmowanych punktów zakotwiczenia: Księga Prawa znaleziona w Świątyni (2 Krl 22).",
-      "biblicalSignificance": "Teologia jednego sanktuarium, przymierza i błogosławieństwa-przekleństwa, która kształtuje księgi od Joz do 2 Krl.",
-      "culture": "Juda", "language": "hebrajski", "relatedLocations": ["loc-jerusalem"], "relatedEvents": ["bib-josiah", "book-dtr", "bib-exile"], "references": ["schmid-literary", "2 Krl 22–23"] },
-    { "id": "src-p", "name": "Źródło P (kapłańskie)", "type": "source", "category": "f-sources", "startYear": -600, "endYear": -450, "confidence": "disputed",
-      "description": "Warstwa kapłańska: genealogie, prawa kultowe, chronologie, pierwszy opis stworzenia (Rdz 1). Zwykle wiązana z kręgami kapłańskimi w okresie wygnania lub po nim.",
-      "historicalSignificance": "Datowanie P (przed czy po wygnaniu) jest jednym z centralnych sporów badań nad Pięcioksięgiem.",
-      "biblicalSignificance": "Nadaje Torze strukturę liturgiczną i ramy teologiczne (szabat, przymierze, Namiot Spotkania).",
-      "culture": "kręgi kapłańskie", "language": "hebrajski", "relatedLocations": ["loc-babylon", "loc-jerusalem"], "relatedEvents": ["bib-exile", "red-pentateuch"], "references": ["wellhausen", "schmid-literary", "Rdz 1"] },
-    { "id": "red-pentateuch", "name": "Redakcja Pięcioksięgu", "type": "redaction", "category": "f-sources", "startYear": -500, "endYear": -400, "confidence": "probable",
-      "description": "Połączenie wcześniejszych warstw w jedną Torę. Wielu badaczy łączy to z epoką perską i misją Ezdrasza.",
-      "historicalSignificance": "Perskie władze popierały lokalne kodyfikacje prawa; stąd teza o 'autoryzacji perskiej' Tory.",
-      "biblicalSignificance": "Powstaje kształt Tory znany z późniejszych tradycji żydowskiej i chrześcijańskiej.",
-      "culture": "Juda perska", "language": "hebrajski", "relatedLocations": ["loc-jerusalem", "loc-babylon"], "relatedEvents": ["bib-ezra", "emp-persia", "src-j", "src-p", "canon-torah"], "references": ["schmid-literary", "Ne 8"] },
-    { "id": "septuagint", "name": "Septuaginta (LXX)", "type": "translation", "category": "f-canon", "startYear": -280, "endYear": -100, "confidence": "probable",
-      "description": "Grecki przekład Pism hebrajskich dokonywany w Aleksandrii; najpierw Tora (III w. p.n.e.), potem pozostałe księgi.",
-      "historicalSignificance": "Pokazuje życie diaspory żydowskiej w świecie hellenistycznym.",
-      "biblicalSignificance": "Standardowa Biblia pierwszych chrześcijan; zawiera księgi (deuterokanoniczne) spoza hebrajskiego kanonu.",
-      "culture": "judaizm hellenistyczny", "language": "grecki", "relatedLocations": ["loc-alexandria"], "relatedEvents": ["emp-ptolemaic", "lang-greek", "canon-writings"], "references": ["tov-textual"] },
-    { "id": "canon-torah", "name": "Uznanie Tory za autorytatywną", "type": "canon", "category": "f-canon", "startYear": -450, "endYear": -350, "confidence": "probable",
-      "description": "Tora staje się normatywnym zbiorem w społeczności Judy; najstarszy etap kształtowania kanonu hebrajskiego.",
-      "relatedLocations": ["loc-jerusalem"], "relatedEvents": ["red-pentateuch", "bib-ezra"], "references": ["tov-textual", "Ne 8"] },
-    { "id": "canon-prophets", "name": "Uznanie Proroków", "type": "canon", "category": "f-canon", "startYear": -250, "endYear": -150, "confidence": "disputed",
-      "description": "Drugi człon kanonu hebrajskiego (Prorocy wcześniejsi i późniejsi) uchodzi za zamknięty mniej więcej w II w. p.n.e.",
-      "relatedLocations": ["loc-jerusalem"], "relatedEvents": ["canon-torah", "canon-writings"], "references": ["tov-textual"] },
-    { "id": "canon-writings", "name": "Uznanie Pism (Ketuwim)", "type": "canon", "category": "f-canon", "startYear": -100, "endYear": 0, "confidence": "disputed",
-      "description": "Trzeci człon kanonu hebrajskiego krystalizował się najdłużej; granice zbioru były płynne jeszcze długo po zakończeniu okresu starożytnego Izraela.",
-      "historicalSignificance": "Dawna teza o 'soborze w Jamnii' jest dziś w dużej mierze kwestionowana.",
-      "relatedLocations": ["loc-jerusalem", "arch-site-qumran"], "relatedEvents": ["canon-prophets", "arch-dss", "septuagint"], "references": ["tov-textual"] }
-  ]
+  "items": []
 }

@@ -212,12 +212,10 @@ export function createMap({ mount, model, onSelect }) {
   function applyMode(entry, mode) {
     entry.layer.setStyle(styleFor(entry.loc, mode));
     entry.layer.unbindTooltip();
-    // Trasy: po najechaniu krótki opis (pierwsze zdanie) pod nazwą
-    const isRoute = entry.loc.geometry.kind === "route";
-    const hint = isRoute && entry.loc.description ? `<br><span class="map-label-desc">${entry.loc.description.split(/(?<=[.!?])\s/)[0]}</span>` : "";
-    entry.layer.bindTooltip(mode === "active" ? entry.loc.name : `<strong>${entry.loc.name}</strong>${hint}`, mode === "active"
+    // Dymek pokazuje tylko nazwę; opis jest w panelu po kliknięciu
+    entry.layer.bindTooltip(entry.loc.name, mode === "active"
       ? { permanent: true, direction: "top", className: "map-label map-label-active", offset: [0, -4] }
-      : { sticky: true, direction: "top", className: `map-label${isRoute ? " map-label-route" : ""}` });
+      : { sticky: true, direction: "top", className: "map-label" });
     if (mode === "active") entry.layer.bringToFront();
     entry.mode = mode;
     if (entry.arrow) { if (entry.shown && !entry.arrow._map) entry.arrow.addTo(map); orientArrow(entry); entry.arrow.setOpacity(mode === "muted" ? 0.35 : 1); }

@@ -32,8 +32,8 @@ export function bookScope(model, id) {
     if (!r) continue;
     for (const e of model.neighbors(r.id).events) if (e.kind === "timeline") ids.add(e.id);
   }
-  const period = model.timelineRecords.find((r) => r.type === "period" && r.category === book.category);
-  if (period) ids.add(period.id);
+  // Narracje i wydarzenia z wiersza tej księgi. Ich własnych powiązań NIE dołączamy (zakres kończy się na 1 kroku od księgi).
+  for (const r of model.timelineRecords) if (r.category === book.category) ids.add(r.id);
 
   const locationIds = new Set();
   for (const rid of ids) for (const p of model.neighbors(rid).places) locationIds.add(p.id);
@@ -41,6 +41,21 @@ export function bookScope(model, id) {
   const rowIds = new Set();
   for (const rid of ids) { const r = model.byId.get(rid); if (r?.row) rowIds.add(r.row.id); }
   return { book, comp, ids, locationIds, rowIds };
+}
+
+/** Narracje tej samej księgi (wiersza) w kolejności z danych; dla rekordu księgi (canon-*) zwraca narracje jej wiersza. */
+export function narrativeSiblings(model, rec) {
+  if (!rec) return [];
+  const category = rec.type === "narrative" ? rec.category : rec.id?.startsWith("canon-") ? rec.category : null;
+  return category ? model.timelineRecords.filter((r) => r.type === "narrative" && r.category === category) : [];
+}
+
+/**
+ * Kontekst narracji: jej powiązania z tłem historycznym (państwa, wydarzenia, archeologia) i źródłami,
+ * bez rekordu księgi. Z niego wynika, które wiersze, warstwy i jakie okno czasu pokazać podczas wykładu.
+ */
+export function narrativeContext(model, rec) {
+  return model.neighbors(rec.id).events.filter((e) => e.kind === "timeline" && !e.id.startsWith("canon-") && !e.id.startsWith("comp-"));
 }
 
 function matches(rec, tokens) {
@@ -83,7 +98,21 @@ export function computeView(model, state) {
     const locationIds = new Set(places.map((p) => p.id));
     if (selected.kind === "location" || selected.geometry) locationIds.add(selected.id);
     if (selected.kind === "row") for (const ev of events) for (const p of model.neighbors(ev.id).places) locationIds.add(p.id);
-    selection = { id: selected.id, locationIds, eventIds: new Set(events.map((e) => e.id)) };
+    // Narracja bez własnych miejsc: mapa pokazuje miejsca jej tła historycznego, żeby nie zostawała na poprzednim widoku.
+    if (selected.type === "narrative" && locationIds.size === 0) {
+      for (const e of narrativeContext(model, selected)) {
+        if (e.row?.groupId === "formation") continue;
+        for (const p of model.neighbors(e.id).places) locationIds.add(p.id);
+      }
+    }
+    const eventIds = new Set(events.map((e) => e.id));
+    // Księga: podświetlamy cały jej zakres (narracje, powstawanie, tło historyczne i wszystkie ich miejsca).
+    const scope = selected.id.startsWith("canon-") ? bookScope(model, selected.id) : null;
+    if (scope) {
+      for (const id of scope.ids) eventIds.add(id);
+      for (const id of scope.locationIds) locationIds.add(id);
+    }
+    selection = { id: selected.id, locationIds, eventIds };
   }
 
   // Miejsce jest widoczne, jeśli: mieści się w oknie czasu ORAZ jest powiązane z jakimś

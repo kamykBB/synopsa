@@ -1,0 +1,8 @@
+# Jednolite końce linii (LF), żeby edycje na Windowsie nie tworzyły szumu w diffach i merge'ach danych.
+* text=auto
+data/**/*.json text eol=lf
+editor/*.js text eol=lf
+js/*.js text eol=lf
+css/*.css text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf

@@ -1,9 +1,20 @@
 {
   "_comment": "Powstawanie ksiąg biblijnych: zakres to przybliżony czas kompozycji wg badań historyczno-krytycznych, nie tradycyjne autorstwo.",
   "records": [
-    { "id": "book-dtr", "name": "Historia deuteronomistyczna (Joz – 2 Krl)", "type": "book", "category": "f-sources", "startYear": -620, "endYear": -550, "confidence": "probable",
+    {
+      "id": "book-dtr",
+      "name": "Historia deuteronomistyczna (Joz – 2 Krl)",
+      "type": "book",
+      "category": "f-historical",
+      "startYear": -620,
+      "endYear": -550,
+      "confidence": "probable",
       "description": "Ciągła narracja od wejścia do Kanaanu po upadek Jerozolimy, ułożona w duchu teologii Księgi Powtórzonego Prawa.",
       "biblicalSignificance": "Główne źródło narracji o monarchii izraelskiej.",
-      "language": "hebrajski", "relatedLocations": ["loc-jerusalem"], "relatedEvents": ["src-d", "bib-josiah", "bib-exile"], "references": ["schmid-literary"] }
+      "language": "hebrajski",
+      "relatedLocations": ["loc-jerusalem"],
+      "relatedEvents": ["src-d", "bib-josiah", "bib-exile"],
+      "references": ["schmid-literary"]
+    }
   ]
 }

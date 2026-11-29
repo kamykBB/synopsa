@@ -14,9 +14,9 @@ export function createControls({ mount, model, store, onSelectBook }) {
   const rowEls = new Map();   // rowId -> { box, countEl }
 
   const toggleCollapsed = (id) => {
-    const next = new Set(store.get().collapsed);
+    const next = new Set(store.get().menuCollapsed);
     next.has(id) ? next.delete(id) : next.add(id);
-    store.set({ collapsed: next });
+    store.set({ menuCollapsed: next });
   };
 
   const groupsEl = h("div", { class: "groups" });
@@ -108,7 +108,7 @@ export function createControls({ mount, model, store, onSelectBook }) {
     for (const group of model.groups) {
       const on = group.rows.filter((r) => state.enabledRows.has(r.id)).length;
       const { box, el, head } = groupEls.get(group.id);
-      const closed = state.collapsed.has(group.id);
+      const closed = state.menuCollapsed.has(group.id);
       el.classList.toggle("is-collapsed", closed);
       head.setAttribute("aria-expanded", String(!closed));
       box.checked = on === group.rows.length;
@@ -184,7 +184,10 @@ function createBookPicker({ model, store, onSelectBook }) {
   return { el: mount, update };
 }
 
-/** Suwak czasu z dwoma uchwytami (od / do) + gotowe zakresy. */
+export const FONT_SCALE_MIN = 0.85;
+export const FONT_SCALE_MAX = 1.6;
+
+/** Suwak czasu z dwoma uchwytami (od / do) + gotowe zakresy + przyciski rozmiaru tekstu. */
 export function createTimeBar({ mount, model, store }) {
   const { min, max } = model.config.range;
   const MIN_SPAN = 50;
@@ -204,29 +207,37 @@ export function createTimeBar({ mount, model, store }) {
     store.set({ to: Math.max(Number(toInput.value), from + MIN_SPAN) });
   });
 
-  /** Równe podziały skali (co 500 lat), położone proporcjonalnie do zakresu. */
-  function scaleTicks() {
-    const out = [];
-    for (let y = Math.ceil(min / 500) * 500; y <= max; y += 500) {
-      const left = ((y - min) / (max - min)) * 100;
-      out.push(h("span", { style: { left: `${left}%` } }, y === 0 ? "0" : formatYear(y).replace(" p.n.e.", "")));
-    }
-    return out;
-  }
+  // Rozmiar tekstu strony: A− / A+ (krok 0,1), klik w wartość przywraca 100%.
+  const stepScale = (d) => store.set({ fontScale: Math.round(Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, store.get().fontScale + d)) * 100) / 100 });
+  const smaller = h("button", { type: "button", class: "font-btn", title: "Zmniejsz tekst", "aria-label": "Zmniejsz czcionkę", onclick: () => stepScale(-0.1) }, "A−");
+  const bigger = h("button", { type: "button", class: "font-btn font-btn-big", title: "Powiększ tekst", "aria-label": "Powiększ czcionkę", onclick: () => stepScale(0.1) }, "A+");
+  const scaleLabel = h("button", { type: "button", class: "font-reset", title: "Przywróć domyślny rozmiar tekstu", "aria-label": "Przywróć domyślny rozmiar czcionki", onclick: () => store.set({ fontScale: 1 }) });
+  const fontTools = h("div", { class: "font-tools", role: "group", "aria-label": "Rozmiar tekstu" }, smaller, scaleLabel, bigger);
 
-  const presetButtons = model.config.presets.map((p) =>
-    h("button", { type: "button", class: "preset", title: p.title, onclick: () => store.set({ from: p.from, to: p.to }) }, p.label));
+  // Gotowe zakresy w jednej liście rozwijanej (zajmuje stałe miejsce przy każdym rozmiarze tekstu), pogrupowane wg `group`.
+  const presets = model.config.presets;
+  const presetSelect = h("select", { class: "preset-select", "aria-label": "Gotowe zakresy czasu", title: "Gotowe zakresy czasu" },
+    h("option", { value: "" }, "Gotowe zakresy…"));
+  let optGroup = null;
+  let prevGroup;
+  presets.forEach((p, i) => {
+    if (p.group !== prevGroup || !optGroup) {
+      optGroup = p.group ? h("optgroup", { label: p.group }) : presetSelect;
+      if (p.group) presetSelect.append(optGroup);
+      prevGroup = p.group;
+    }
+    optGroup.append(h("option", { value: String(i), title: p.title }, p.label));
+  });
+  presetSelect.addEventListener("change", () => {
+    const p = presets[Number(presetSelect.value)];
+    if (p) store.set({ from: p.from, to: p.to });
+  });
 
   mount.append(
-    h("div", { class: "time-range" },
-      h("div", { class: "time-labels" }, h("span", {}, "Zakres: ", fromLabel, " – ", toLabel)),
-      h("div", { class: "range-dual" }, h("div", { class: "range-track" }, fill), fromInput, toInput),
-      h("div", { class: "range-scale" }, scaleTicks())),
-    h("div", { class: "presets" }, presetButtons.flatMap((btn, i) => {
-      const group = model.config.presets[i].group;
-      const prev = model.config.presets[i - 1]?.group;
-      return group && group !== prev ? [h("span", { class: "preset-group" }, group), btn] : [btn];
-    })),
+    fontTools,
+    h("span", { class: "time-labels" }, fromLabel, " – ", toLabel),
+    h("div", { class: "range-dual" }, h("div", { class: "range-track" }, fill), fromInput, toInput),
+    presetSelect,
   );
 
   function update(state) {
@@ -237,9 +248,11 @@ export function createTimeBar({ mount, model, store }) {
     fill.style.width = `${pct(state.to) - pct(state.from)}%`;
     fromLabel.textContent = formatYear(state.from);
     toLabel.textContent = formatYear(state.to);
-    model.config.presets.forEach((p, i) => {
-      presetButtons[i].classList.toggle("is-active", p.from === state.from && p.to === state.to);
-    });
+    scaleLabel.textContent = `${Math.round(state.fontScale * 100)}%`;
+    smaller.disabled = state.fontScale <= FONT_SCALE_MIN + 1e-6;
+    bigger.disabled = state.fontScale >= FONT_SCALE_MAX - 1e-6;
+    const active = presets.findIndex((p) => p.from === state.from && p.to === state.to);
+    presetSelect.value = active === -1 ? "" : String(active);
   }
 
   return { update };
@@ -314,6 +327,38 @@ export function createPanBar({ mount, wheelTarget, model, store }) {
     const delta = (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * ((to - from) / plotPx);
     panBy(delta);
   }, { passive: false });
+
+  // Dotyk: przeciągnięcie palcem w poziomie przesuwa okno czasu (pionowe przewijanie zostaje przeglądarce: touch-action: pan-y).
+  if (wheelTarget) {
+    let swipe = null;
+    let swallowClick = false;
+    wheelTarget.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, from: store.get().from, panning: false };
+    });
+    wheelTarget.addEventListener("pointermove", (e) => {
+      if (!swipe || e.pointerId !== swipe.id) return;
+      const dx = e.clientX - swipe.x;
+      if (!swipe.panning) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - swipe.y)) return;
+        swipe.panning = true;
+        wheelTarget.setPointerCapture?.(e.pointerId);
+      }
+      const { from, to } = store.get();
+      const labelW = parseInt(wheelTarget.style.getPropertyValue("--lw"), 10) || 150;
+      const plotPx = Math.max(240, wheelTarget.clientWidth - labelW - 1);
+      moveTo(swipe.from - dx * ((to - from) / plotPx)); // przeciągnięcie w prawo = wcześniejsze lata
+    });
+    const end = (e) => {
+      if (!swipe || e.pointerId !== swipe.id) return;
+      if (swipe.panning) { swallowClick = true; setTimeout(() => { swallowClick = false; }, 0); }
+      swipe = null;
+    };
+    wheelTarget.addEventListener("pointerup", end);
+    wheelTarget.addEventListener("pointercancel", end);
+    // Po przesunięciu palca nie wybieraj elementu pod palcem.
+    wheelTarget.addEventListener("click", (e) => { if (swallowClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+  }
 
   function update(state) {
     const range = max - min;

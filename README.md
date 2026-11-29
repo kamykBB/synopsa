@@ -1,6 +1,6 @@
 # Biblical History Explorer
 
-Statyczny, interaktywny atlas starożytnego Bliskiego Wschodu: **historia polityczna**, **wydarzenia biblijne**, **powstawanie Biblii**, **archeologia**, **kultury i języki** na jednych osiach czasu, zsynchronizowanych z mapą.
+Statyczny, interaktywny atlas starożytnego Bliskiego Wschodu: **historia polityczna**, **wydarzenia biblijne**, **powstawanie Biblii**, **archeologia** na jednych osiach czasu, zsynchronizowanych z mapą.
 
 Bez backendu, bez bazy danych, bez kroku budowania. Całość treści to pliki JSON w `data/`.
 
@@ -8,11 +8,11 @@ Bez backendu, bez bazy danych, bez kroku budowania. Całość treści to pliki J
 
 > **Zakres.** Na razie tylko Stary Testament i czas do początku naszej ery (suwak: 3500 p.n.e. – 0). Dane Nowego Testamentu usunięto.
 
-> **Historia świecka w jednej grupie („Historia”).** Państwa, kultury, języki i archeologia (stele, odkrycia, manuskrypty, stanowiska) leżą w wierszach państw i regionów (Egipt, Asyria, Lewant…). O wierszu decyduje pole `category`, a rodzaj rekordu (kolor paska i rodzaj ukrywany/pokazywany przez `state.layers`) wynika z pliku: `empires`, `cultures`, `languages` albo `archaeology`.
+> **Historia świecka w jednej grupie („Historia”): pięć wierszy.** Egipt, Lewant i Anatolia, Mezopotamia i Persja, Grecja i hellenizm, Rzym. Wiersz zawiera kraje i narody (państwa, okresy, dynastie, władców, podboje) oraz archeologię (stele, odkrycia, manuskrypty, stanowiska). O wierszu decyduje pole `category`, a rodzaj rekordu (kolor paska i rodzaj ukrywany/pokazywany przez `state.layers`) wynika z pliku: `empires` albo `archaeology`. W wierszach Lewant i Mezopotamia pole `region` (np. „Filistyni”, „Asyria”, „Persja”) rozróżnia państwa i narody: pokazuje się w opisie i jako kolorowy pasek z lewej strony paska na osi (`REGION_COLORS` w `js/labels.js`). Ciągłość dziejów w obrębie wiersza (bez luk) zapewniają rekordy okresów i dynastii (`type: dynasty` / `period` / `kingdom`); podboje poza granicami państwa zapisuje się dodatkowo jako zdarzenie w wierszu zdobywanego kraju (np. Kambyzes w Egipcie). Kultury i języki nie mają osobnych rekordów: ich opisy są w opisach państw i narodów (pola `culture`, `language`).
 
-> **Księgi kanonu.** `data/canon-books.json` zawiera 46 ksiąg Starego Testamentu wg kanonu katolickiego, każda jako osobny rekord (`abbr` – skrót, `section` – dział, `order` – kolejność). Księga leży w wierszu okresu, którego dotyczy jej akcja, a jej daty opisują czas opisywanych wydarzeń, nie datę spisania (ta jest w grupie „Powstawanie Biblii”). Okresy wierszy w „Historii biblijnej” wzorowane są na podziale Biblijnej Osi Czasu (The Great Adventure).
+> **Historia biblijna = księgi.** Każda z 46 ksiąg kanonu katolickiego (`data/canon-books.json`, pole `section` = dział, `abbr` = skrót) ma własny wiersz `bk-<skrót>` (grupy: Pięcioksiąg, Księgi historyczne, Księgi mądrościowe, Księgi prorockie). W wierszu leży pasek całej księgi oraz jej **narracje** (`type: narrative`) z plików `data/narratives/<skrót>.json`, zarejestrowanych w `timeline.json → narrativeFiles`. Narracja ma pola: `passage` (fragment), `description` (streszczenie), `ancientContext` (powiązania z historią starożytną), `compositionNote` (powstawanie tekstu), `fulfillment` (`economy`, `christ`, `church`, `eschaton`, `nt`: zapowiedź i wypełnienie w Nowym Testamencie, z perspektywy nauczania katolickiego) oraz `teaching` (KKK, Ojcowie Kościoła, liturgia). Pola pomocnicze do wykładu (na razie tylko Rdz 1–11): `block` (blok tematyczny, np. „Potop i nowe stworzenie”), `keyQuote` (`text`, `ref`: cytat kluczowy), `typology` (lista `type` → `antitype` z `nt`: typ i jego wypełnienie) oraz `takeaway` (zdanie do zapamiętania). Panel opisu ma dla narracji przyciski „Poprzednia / Następna” (także PageUp / PageDown, np. z pilota do prezentacji), które ustawiają oś i mapę na narrację wraz z jej tłem i nie zmieniają historii „Wstecz”. Odwołanie oznaczone `[do weryfikacji]` jest pokazywane jako żółty znaczek i czeka na sprawdzenie w źródle. Na razie w pełni opracowana jest Księga Rodzaju (22 narracje); pozostałe księgi mają tylko pasek księgi i wydarzenia przeniesione z dawnego układu okresów.
 
-> **Historia a powstawanie.** „Historia biblijna” ma dla każdego okresu obrys całego okresu (`type: period`) oraz wydarzenia i księgi (zakres opisywanych wydarzeń). „Powstawanie Biblii” ma wiersze o tych samych nazwach okresów: dla każdej księgi jeden pasek z etapami (`stages`: tradycja ustna, spisanie, redakcja), miejscem, autorami i źródłami (`data/composition.json`). W „Historii” osobne wiersze opisują Kanaan i ludy z Biblii (Izraelici, Filistyni, Fenicjanie, Aramejczycy, Edom/Moab/Ammon) wraz ze śladami archeologicznymi.
+> **Powstawanie Biblii = 5 wierszy** (`data/formation/<wiersz>.json`, rejestr w `timeline.json → formationFiles`): Pięcioksiąg, Księgi historyczne, Księgi mądrościowe, Księgi prorockie oraz „Kanon, kodeksy i przekłady”. Każda księga ma pasek `comp-<skrót>` z etapami (`stages`: tradycja ustna, spisanie, redakcja) i szczegółowym opisem w polach `tradition`, `dating`, `languageGenre`, `structure`, `sourcesNote`, `witnesses`, `canonicity`, `debates` (plus `compositionPlace`, `compositionAuthors`). Wiersz Pięcioksięgu zawiera też tradycje i źródła (J, E, D, P, redakcja), a wiersz kanonu: uznanie Tory, Proroków i Pism, Septuagintę, targumy, tekst samarytański, rękopisy z Qumran, księgi deuterokanoniczne oraz rekord `canon-later` z dalszymi dziejami kanonu po roku 0. Na razie w pełni opisane są Pięcioksiąg i wiersz kanonu; pozostałe księgi mają pasek z etapami i krótki opis. Państwa Izraela i Judy leżą w wierszu księgi 1 Krl; w wierszu „Lewant i Anatolia” opisano ich sąsiadów.
 
 > **Księgi.** W lewym górnym panelu zakładka „Księgi” pokazuje siatkę skrótów 46 ksiąg (dział kanonu → księga, z szukajką). Wybór księgi zaznacza ją na osi (podświetla jej powiązania) i ustawia w „Warstwach” tylko te warstwy, w których leżą jej elementy (tło historyczne, historia biblijna, powstawanie). Pozostałe filtry działają jak zwykle; „Włącz wszystko” przywraca wszystkie warstwy. Opis księgi ma też przycisk „Zaznacz warstwy tej księgi” i sekcje powiązań (powstawanie, tło, opisywana historia).
 
@@ -47,17 +47,16 @@ Wszystkie ścieżki w aplikacji są względne, więc działa z dowolnego podkata
 ```
 ./
 ├─ index.html                  aplikacja (atlas)
-├─ editor.html                 generator wpisów JSON (w trakcie przebudowy, na razie może nie działać)
-├─ editor/                     zasoby edytora (style.css, editor.js, utils.js)
+├─ editor.html                 edytor danych (lista wpisów, formularze, podgląd mapy); instrukcja: CONTRIBUTING.md
+├─ editor/                     edytor: editor.js (interfejs), schema.js (pola), validate.js (reguły), serialize.js (format plików),
+│                              fsstore.js (zapis w folderze), geomap.js (mapa), selftest.html i uitest.html (testy w przeglądarce)
 ├─ css/explorer.css
 ├─ data/                       ← TU DODAJECIE TREŚĆ
 │  ├─ timeline.json            konfiguracja grup/wierszy osi + presety + rekordy tradycji tekstowych i kanonu
 │  ├─ empires.json             historia polityczna
 │  ├─ biblical-events.json     wydarzenia i postacie biblijne
-│  ├─ biblical-books.json      historia deuteronomistyczna (pozostałe księgi: canon-books.json, composition.json)
+│  ├─ biblical-books.json      historia deuteronomistyczna (pozostałe księgi: canon-books.json, narratives/, formation/)
 │  ├─ archaeology.json         stanowiska, odkrycia, inskrypcje, manuskrypty
-│  ├─ cultures.json            kultury
-│  ├─ languages.json           języki (każdy ma własny wiersz)
 │  ├─ locations.json           miejsca: punkty, obszary, trasy
 │  └─ sources.json             bibliografia
 ├─ js/
@@ -71,7 +70,10 @@ Wszystkie ścieżki w aplikacji są względne, więc działa z dowolnego podkata
 │  ├─ detail.js                panel szczegółów
 │  ├─ labels.js                polskie etykiety typów i pewności datowania
 │  └─ utils.js
-└─ scripts/validate-data.mjs   walidacja danych (Node)
+├─ scripts/validate-data.mjs   walidacja danych (Node, także w CI)
+├─ scripts/audit.ps1           audyt danych bez Node (PowerShell, więcej uwag)
+├─ scripts/serve.ps1           lokalny serwer statyczny (bez instalacji)
+└─ CONTRIBUTING.md             jak współpracownicy uzupełniają dane
 ```
 
 ## Model danych
@@ -90,7 +92,7 @@ Każdy rekord (poza bibliografią i miejscami mogą mieć dodatkowe pola) ma:
 | `relatedEvents` | lista `id` innych rekordów |
 | `references` | `id` z `sources.json` **albo** zwykły tekst (np. `"Rdz 12–25"`) |
 
-Opcjonalne: `confidence` (`established` / `probable` / `approximate` / `disputed`), `historicalSignificance`, `biblicalSignificance` (związek z Biblią, z podaniem księgi i fragmentu, np. „Wj 21,23–25”), `culture`, `language`, `articles` (lista `{title, url, note}`: artykuły z synopsa.pl, pokazywane w panelu opisu w sekcji „Artykuły”), `wiki` (pełny adres artykułu w Wikipedii; w panelu opisu pojawia się jako link „Wikipedia ↗”, a dla wersji angielskiej „Wikipedia (ang.) ↗”). Miejsca w `locations.json` też mogą mieć `wiki`.
+Opcjonalne: `region` (podpis kraju/narodu w wierszach z podziałem), `confidence` (`established` / `probable` / `approximate` / `disputed`), `historicalSignificance`, `biblicalSignificance` (związek z Biblią, z podaniem księgi i fragmentu, np. „Wj 21,23–25”), `culture`, `language`, `articles` (lista `{title, url, note}`: artykuły z synopsa.pl, pokazywane w panelu opisu w sekcji „Artykuły”), `wiki` (pełny adres artykułu w Wikipedii; w panelu opisu pojawia się jako link „Wikipedia ↗”, a dla wersji angielskiej „Wikipedia (ang.) ↗”). Miejsca w `locations.json` też mogą mieć `wiki`.
 
 Typy wydarzeń historycznych: `event` (wydarzenie), `battle` (bitwa), `person` (postać), `site` / `discovery` / `inscription` (archeologia).
 
@@ -127,12 +129,15 @@ Po kliknięciu „Babilon" (na mapie) podświetlą się na osi czasu wszystkie p
 - **Nowe miejsce:** dopisz do `locations.json` i wskaż jego `id` w `relatedLocations` wydarzenia.
 - **Nową pozycję bibliograficzną:** dopisz do `sources.json` i wpisz jej `id` w `references`.
 
-Po zmianach uruchom walidację (wymaga Node): `node scripts/validate-data.mjs`. Bez Node: otwórz aplikację i zajrzyj do konsoli przeglądarki. Błędy w odwołaniach są tam raportowane jako `[dane] ...`.
+Najwygodniej dodawać i edytować wpisy w edytorze (`editor.html`, patrz CONTRIBUTING.md); zapisuje pliki w jednolitym formacie (jedno pole w linii). Opis pól: `data/SCHEMA.md`.
+
+Po zmianach uruchom walidację (wymaga Node): `node scripts/validate-data.mjs`, albo bez Node `powershell -File scripts\audit.ps1`. Możesz też: otwórz aplikację i zajrzyj do konsoli przeglądarki. Błędy w odwołaniach są tam raportowane jako `[dane] ...`.
 
 ## Interakcje
 
 - **Klik w element osi czasu:** podświetla go, powiązane elementy dostają czerwoną obwódkę, mapa przybliża powiązane miejsca (obszary i trasy też), a po prawej wysuwa się panel szczegółów.
 - **Klik w obiekt na mapie:** to samo, tylko od strony miejsca.
+- **Rozmiar tekstu:** przyciski A− / A+ (po lewej w pasku czasu, 85–160%, klik w wartość = 100%) skalują całą stronę: opisy, panele i oś czasu. Ustawienie zapamiętuje się w przeglądarce (`localStorage`); do testów: `?fs=1.4` w adresie.
 - **Suwak czasu** (3500 p.n.e. – 0): przycina oś czasu do wybranego okna i filtruje mapę. Obok gotowe zakresy (edytowalne w `timeline.json → presets`).
 - **Panel warstw:** włączanie i wyłączanie całych grup lub pojedynczych wierszy; wyszukiwarka (ignoruje wielkość liter i polskie znaki).
 - **Mapa:** zoom, przesuwanie, przycisk pełnego ekranu (⤢).

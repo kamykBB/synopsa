@@ -3,134 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dodaj wpis — generator JSON</title>
-<meta name="description" content="Formularz generujący gotowy fragment JSON do wklejenia w plik danych.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23E4D9BE'/%3E%3Cpath d='M18 32 L48 14 L48 50 Z' fill='%231E2A28'/%3E%3Cpath d='M50 50 L80 30 L80 68 L50 86 Z' fill='%239C3B2E'/%3E%3C/svg%3E">
+<title>Edytor danych — atlas historii biblijnej</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="editor/style.css">
 </head>
 <body>
 
-<header class="app-header">
-  <p class="app-eyebrow">Narzędzie dla studentów</p>
-  <h1>Dodaj wpis na osi czasu</h1>
-  <nav class="app-nav">
-    <a href="index.html">Atlas</a>
-    <a href="editor.html" aria-current="page">Dodaj wpis</a>
-  </nav>
-  <p class="app-subtitle">Wypełnijcie formularz — dostaniecie gotowy fragment JSON do wklejenia w odpowiedni plik w /data.</p>
+<header class="bar">
+  <h1>Edytor danych</h1>
+  <span id="project" class="project"></span>
+  <span class="spacer"></span>
+  <details class="tools" id="tools">
+    <summary>Narzędzia</summary>
+    <div class="tools-menu">
+      <button type="button" id="check">Sprawdź wszystkie dane</button>
+      <button type="button" id="normalize">Znormalizuj format plików (jednorazowo)</button>
+    </div>
+  </details>
+  <a class="bar-link" href="index.html" target="_blank" rel="noopener">Atlas ↗</a>
 </header>
 
-<main class="editor-wrap">
-  <div class="editor-intro">
-    Ta strona <strong>niczego nie zapisuje</strong> — tylko układa poprawny JSON. Skopiujcie wynik i wklejcie go
-    do tablicy <code>"events"</code> w wskazanym pliku (VS Code albo edycja na GitHubie), a potem zatwierdźcie zmianę
-    (commit / Pull Request). Szczegóły: README.md.
+<section id="welcome" class="welcome">
+  <h2>Witaj w edytorze</h2>
+  <p>Edytor zmienia pliki w katalogu <code>data/</code> Twojej kopii projektu (sklonowanego repozytorium). Nic nie jest wysyłane do internetu; po zapisaniu zmian robisz zwykłe <code>git commit</code> i <code>git push</code>.</p>
+  <p class="welcome-note" id="fs-note" hidden>Ta przeglądarka nie pozwala zapisywać do folderu. Użyj Edge lub Chrome, albo wybierz tryb bez zapisu: wpisy możesz edytować, a „Zapisz” pobierze gotowy plik JSON do wgrania do <code>data/</code>.</p>
+  <div class="welcome-actions">
+    <button type="button" id="open" class="btn-primary">Otwórz folder projektu</button>
+    <button type="button" id="reconnect" class="btn-primary" hidden>Wznów dostęp do folderu</button>
+    <button type="button" id="readonly" class="btn-secondary">Tryb bez zapisu (pobieranie plików)</button>
   </div>
+  <p class="welcome-note">Wskaż folder, w którym leży <code>index.html</code> (albo sam folder <code>data</code>). Strona musi być otwarta przez serwer (adres <code>http://localhost…</code> lub GitHub Pages), nie przez dwuklik na plik.</p>
+</section>
 
-  <form id="event-form" novalidate>
-    <fieldset>
-      <legend>1. Ścieżka i tytuł</legend>
-      <div class="field">
-        <label for="f-track">Ścieżka
-          <span class="hint">Archeologia = co mówią źródła spoza Biblii; Biblia = co (i kiedy) opisuje tekst; Powstawanie Pisma = kiedy spisano fragment.</span></label>
-        <select id="f-track">
-          <option value="archaeological">Archeologia i źródła pozabiblijne (data/archaeological.json)</option>
-          <option value="biblical">Biblia — opowieść (data/biblical.json)</option>
-          <option value="scripture">Powstawanie Pisma (data/scripture.json)</option>
-        </select>
-      </div>
-      <div class="field"><label for="f-title">Tytuł</label><input id="f-title" type="text" placeholder="np. Stela Merneptaha"></div>
-      <div class="field"><label for="f-id">Identyfikator (id)<span class="hint">Generowany z tytułu; musi być unikalny wśród wszystkich plików.</span></label><input id="f-id" type="text"></div>
-    </fieldset>
-
-    <fieldset>
-      <legend>2. Daty</legend>
-      <div class="field-row">
-        <div class="field"><label for="f-from">Od (rok)</label>
-          <div class="field-row" style="margin:0"><input id="f-from" type="number" min="0" step="1" placeholder="1208"><select id="f-from-era"><option value="-1">p.n.e.</option><option value="1">n.e.</option></select></div></div>
-        <div class="field"><label for="f-to">Do (rok)<span class="hint">Dla wydarzenia jednorazowego wpiszcie ten sam rok.</span></label>
-          <div class="field-row" style="margin:0"><input id="f-to" type="number" min="0" step="1" placeholder="1208"><select id="f-to-era"><option value="-1">p.n.e.</option><option value="1">n.e.</option></select></div></div>
-      </div>
-      <div class="field"><label for="f-conf">Pewność datowania</label>
-        <select id="f-conf"><option value="pewna">pewna — powszechnie przyjęta</option><option value="szacunkowa" selected>szacunkowa — rozsądny przedział</option><option value="sporna">sporna — aktywny spór badaczy</option></select></div>
-      <label>Alternatywne datowania <span class="hint">Konkurencyjne hipotezy naukowe (np. wczesna/późna datacja Wyjścia).</span></label>
-      <div id="alt-list"></div>
-      <button type="button" class="add-btn" id="add-alt">+ dodaj alternatywne datowanie</button>
-    </fieldset>
-
-    <fieldset>
-      <legend>3. Opis</legend>
-      <div class="field"><label for="f-region">Region / lud (regionId)<span class="hint">id z data/regions.json, np. egipt-nowe-panstwo. Można zostawić puste.</span></label><input id="f-region" type="text"></div>
-      <div class="field"><label for="f-summary">Krótkie streszczenie (1–2 zdania)</label><textarea id="f-summary" rows="2"></textarea></div>
-      <div class="field"><label for="f-desc">Pełny opis<span class="hint">Własnymi słowami — bez wklejania długich cytatów. Pusta linia = nowy akapit.</span></label><textarea id="f-desc" rows="6"></textarea></div>
-      <div class="field-row">
-        <div class="field"><label for="f-capitals">Stolice<span class="hint">Po jednej w linii.</span></label><textarea id="f-capitals" rows="2"></textarea></div>
-        <div class="field"><label for="f-beliefs">Wierzenia / kult<span class="hint">Po jednym w linii.</span></label><textarea id="f-beliefs" rows="2"></textarea></div>
-      </div>
-      <label>Kluczowe znaleziska / teksty</label>
-      <div id="find-list"></div>
-      <button type="button" class="add-btn" id="add-find">+ dodaj znalezisko</button>
-    </fieldset>
-
-    <fieldset>
-      <legend>4. Mapa</legend>
-      <div class="field-row">
-        <div class="field"><label for="f-lat">Środek mapy — szerokość (lat)</label><input id="f-lat" type="number" step="any" placeholder="31.78"></div>
-        <div class="field"><label for="f-lon">Środek mapy — długość (lon)</label><input id="f-lon" type="number" step="any" placeholder="35.22"></div>
-      </div>
-      <div class="field"><label for="f-zoom">Przybliżenie (4 = region, 7 = kraj, 9 = miasto)</label><input id="f-zoom" type="number" min="2" max="12" value="7"></div>
-      <label>Miasta na mapie</label>
-      <div id="city-list"></div>
-      <button type="button" class="add-btn" id="add-city">+ dodaj miasto</button>
-      <p class="hint" style="font-size:.8rem">Zostawcie środek mapy pusty, jeśli wpis nie ma lokalizacji (pole "map" będzie równe null).</p>
-    </fieldset>
-
-    <fieldset>
-      <legend>5. Powiązania i bibliografia</legend>
-      <div class="field"><label for="f-threads">Wątki (threadIds)<span class="hint">id z data/threads.json, po jednym w linii.</span></label><textarea id="f-threads" rows="2"></textarea></div>
-      <div class="field"><label for="f-sources">Źródła (sourceIds)<span class="hint">id z data/sources.json, po jednym w linii.</span></label><textarea id="f-sources" rows="2"></textarea></div>
-    </fieldset>
-
-    <fieldset id="extra-archaeological">
-      <legend>Pola: archeologia</legend>
-      <div class="field"><label for="f-evidence">Rodzaj dowodu</label><input id="f-evidence" type="text" placeholder="źródło pisane / kultura materialna / ikonografia"></div>
-      <div class="field"><label for="f-site">Miejsce odkrycia</label><input id="f-site" type="text"></div>
-      <div class="field"><label for="f-location">Obecnie przechowywany</label><input id="f-location" type="text"></div>
-    </fieldset>
-    <fieldset id="extra-biblical" hidden>
-      <legend>Pola: Biblia</legend>
-      <div class="field"><label for="f-bibref">Odwołanie biblijne</label><input id="f-bibref" type="text" placeholder="Wj 1–15"></div>
-      <div class="field"><label for="f-period">Etap narracji</label><input id="f-period" type="text" placeholder="Patriarchowie"></div>
-    </fieldset>
-    <fieldset id="extra-scripture" hidden>
-      <legend>Pola: powstawanie Pisma</legend>
-      <div class="field"><label for="f-parent">Księga / dzieło (parentWork)<span class="hint">Fragmenty tej samej księgi dostają tę samą nazwę.</span></label><input id="f-parent" type="text" placeholder="Pięcioksiąg (Tora)"></div>
-      <div class="field"><label for="f-canref">Zakres (canonicalRef)</label><input id="f-canref" type="text"></div>
-      <div class="field"><label for="f-genre">Gatunek</label><input id="f-genre" type="text"></div>
-      <div class="field"><label for="f-trad">Autorstwo wg tradycji</label><input id="f-trad" type="text"></div>
-      <div class="field"><label for="f-crit">Dominująca hipoteza krytyczna</label><input id="f-crit" type="text"></div>
-    </fieldset>
-
-    <button type="submit" class="primary-btn">Wygeneruj JSON</button>
-    <div id="form-errors" class="field-error" role="alert"></div>
-  </form>
-
-  <section class="output-block" id="output" hidden>
-    <p><strong>Wklej ten obiekt do tablicy <code>"events"</code> w pliku <code id="target-file"></code></strong> (pamiętaj o przecinku między wpisami):</p>
-    <pre id="json-out"></pre>
-    <div class="output-actions">
-      <button type="button" class="secondary-btn" id="copy-btn">Kopiuj</button>
-      <button type="button" class="secondary-btn" id="download-btn">Pobierz jako .json</button>
+<main id="app" class="app" hidden>
+  <aside class="list-col">
+    <label class="lbl" for="coll">Typ wpisu</label>
+    <select id="coll" class="ctl"></select>
+    <div class="list-tools">
+      <input id="search" class="ctl" type="search" placeholder="Szukaj na liście…" aria-label="Szukaj na liście">
+      <button type="button" id="new" class="btn-primary">+ Nowy</button>
     </div>
-    <p id="copy-status" class="hint" aria-live="polite"></p>
+    <div class="count-line"><span id="count"></span></div>
+    <ul id="list" class="list"></ul>
+  </aside>
+
+  <section class="form-col">
+    <div class="form-head">
+      <h2 id="title"></h2>
+      <span id="dirty" class="dirty" hidden>niezapisane zmiany</span>
+      <span class="spacer"></span>
+      <div class="actions">
+        <button type="button" id="save" class="btn-primary" disabled>Zapisz</button>
+        <button type="button" id="clone" class="btn-secondary" disabled>Klonuj</button>
+        <button type="button" id="revert" class="btn-secondary" disabled>Cofnij zmiany</button>
+        <button type="button" id="view" class="btn-secondary" disabled>Zobacz w atlasie ↗</button>
+        <button type="button" id="delete" class="btn-danger" disabled>Usuń</button>
+      </div>
+    </div>
+    <ul id="problems" class="problems" hidden></ul>
+    <p id="empty-hint" class="empty-hint">Wybierz wpis z listy po lewej albo kliknij „+ Nowy”, aby dodać kolejny. „Klonuj” tworzy kopię otwartego wpisu, którą możesz zmienić i zapisać jako nowy.</p>
+    <div id="form-area" class="form-area" hidden>
+      <div id="file-row" class="file-row" hidden>
+        <label for="file-select">Zapisz w pliku</label>
+        <select id="file-select" class="ctl"></select>
+      </div>
+      <form id="form" onsubmit="return false"></form>
+    </div>
   </section>
+
+  <aside class="side-col">
+    <div id="geo-panel" class="panel" hidden>
+      <h3>Mapa (podgląd i edycja)</h3>
+      <div id="geo-mount"></div>
+    </div>
+    <div id="bar-preview" class="panel" hidden>
+      <h3>Podgląd paska na osi czasu</h3>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+      <p class="bar-text"></p>
+      <p class="hint">Skala: 3500 p.n.e. → 0.</p>
+    </div>
+  </aside>
 </main>
 
-<p class="page-footer">Edytor w trakcie przebudowy: generuje jeszcze wpisy w starym formacie danych i nie jest dopasowany do plików z folderu <code>/data</code>. Zobacz README.md.</p>
+<dialog id="report" class="report">
+  <div class="report-head"><h3>Kontrola danych</h3><button type="button" id="report-close" class="btn-secondary">Zamknij</button></div>
+  <div id="report-body"></div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script type="module" src="editor/editor.js"></script>
 </body>
 </html>

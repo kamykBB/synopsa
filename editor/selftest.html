@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Autotest edytora (czeka)</title>
+<style>body{font:14px/1.4 system-ui,sans-serif;margin:1rem}pre{white-space:pre-wrap}.ok{color:#176b3a}.bad{color:#a63d2f;font-weight:600}</style>
+</head>
+<body>
+<h1>Autotest edytora</h1>
+<p>Sprawdza serializer na wszystkich plikach danych: round-trip (parse → zapis → parse jest równe) i idempotencję. Wynik w tytule karty i poniżej.</p>
+<pre id="out"></pre>
+<div id="normalized" hidden></div>
+<script type="module">
+import { serializeFile, deepEqual } from "./serialize.js";
+
+const out = document.getElementById("out");
+const log = (ok, msg) => { out.insertAdjacentHTML("beforeend", `<span class="${ok ? "ok" : "bad"}">${ok ? "PASS" : "FAIL"}</span> ${msg}\n`); return ok; };
+let failures = 0;
+const check = (ok, msg) => { if (!log(ok, msg)) failures++; };
+
+async function main() {
+  const base = "../data/";
+  const cfg = await (await fetch(`${base}timeline.json`)).json();
+  const files = ["empires", "archaeology", "biblical-events", "biblical-books", "canon-books", "locations", "sources",
+    ...(cfg.narrativeFiles ?? []).map((n) => `narratives/${n}`), ...(cfg.formationFiles ?? []).map((n) => `formation/${n}`)];
+
+  // Przykłady jednostkowe
+  const sample = { _comment: "x", records: [{ name: "B", id: "a", geometry: { kind: "point", coords: [1.5, 2] }, relatedEvents: ["x", "y"], stages: [{ kind: "oral", from: -1, to: 0 }], zzz: 1 }] };
+  const s1 = serializeFile(sample);
+  check(deepEqual(JSON.parse(s1), sample), "przykład: round-trip");
+  check(s1.indexOf('"id"') < s1.indexOf('"name"') && s1.indexOf('"zzz"') > s1.indexOf('"relatedEvents"'), "przykład: kolejność pól (id przed name, nieznane na końcu)");
+  check(serializeFile(JSON.parse(s1)) === s1, "przykład: idempotencja");
+  check(deepEqual(JSON.parse(serializeFile({ records: [] })), { records: [] }), "pusty plik");
+
+  const host = document.getElementById("normalized");
+  for (const f of files) {
+    const text = await (await fetch(`${base}${f}.json`)).text();
+    const data = JSON.parse(text);
+    const norm = serializeFile(data);
+    const back = JSON.parse(norm);
+    check(deepEqual(back, data), `${f}: round-trip (${data.records.length} rekordów)`);
+    check(serializeFile(back) === norm, `${f}: idempotencja`);
+    check(text === norm, `${f}: plik jest w formacie kanonicznym (zapis nie zmieni w nim ani linii)`);
+    const ta = document.createElement("textarea");
+    ta.dataset.file = f; ta.textContent = norm; host.append(ta);
+  }
+  out.insertAdjacentHTML("beforeend", failures ? `\n<span class="bad">BŁĘDY: ${failures}</span>` : `\n<span class="ok">WSZYSTKO OK</span>`);
+  document.title = failures ? `FAIL ${failures}` : "PASS";
+}
+main().catch((e) => { out.textContent += `WYJĄTEK: ${e.message}\n`; document.title = "FAIL exception"; });
+</script>
+</body>
+</html>

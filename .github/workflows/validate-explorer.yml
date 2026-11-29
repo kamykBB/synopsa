@@ -2,9 +2,9 @@ name: Walidacja danych
 
 on:
   push:
-    paths: ["data/**", "scripts/**"]
+    paths: ["data/**", "scripts/**", "editor/**", "package.json"]
   pull_request:
-    paths: ["data/**", "scripts/**"]
+    paths: ["data/**", "scripts/**", "editor/**", "package.json"]
 
 jobs:
   validate:

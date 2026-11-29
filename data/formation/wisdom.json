@@ -1,0 +1,159 @@
+{
+  "_comment": "Powstawanie Biblii, wiersz f-wisdom. Rekordy comp-* to paski powstania ksiag (etapy, miejsce, autorzy, opisy), pozostale to tradycje, zrodla i dzieje kanonu.",
+  "records": [
+    {
+      "id": "comp-ps",
+      "name": "Księga Psalmów — powstanie",
+      "type": "composition",
+      "category": "f-wisdom",
+      "section": "Księgi mądrościowe",
+      "abbr": "Ps",
+      "startYear": -1000,
+      "endYear": -100,
+      "confidence": "disputed",
+      "description": "Etapy: tradycja ustna 1000–500 p.n.e., spisanie 700–200 p.n.e., redakcja 200–100 p.n.e.. Pięć zbiorów (Ps 1–41, 42–72, 73–89, 90–106, 107–150) łączono przez wieki.",
+      "compositionPlace": "Jerozolima (Świątynia)",
+      "compositionAuthors": "Lewici i śpiewacy (Dawid, Asaf, Korach), redaktorzy zbiorów",
+      "compositionSources": "Pięć zbiorów (Ps 1–41, 42–72, 73–89, 90–106, 107–150) łączono przez wieki.",
+      "stages": [
+        { "kind": "oral", "from": -1000, "to": -500 },
+        { "kind": "written", "from": -700, "to": -200 },
+        { "kind": "redaction", "from": -200, "to": -100 }
+      ],
+      "relatedLocations": ["loc-jerusalem"],
+      "relatedEvents": ["canon-ps"],
+      "references": ["Ps"]
+    },
+    {
+      "id": "comp-hi",
+      "name": "Księga Hioba — powstanie",
+      "type": "composition",
+      "category": "f-wisdom",
+      "section": "Księgi mądrościowe",
+      "abbr": "Hi",
+      "startYear": -1000,
+      "endYear": -200,
+      "confidence": "disputed",
+      "description": "Etapy: tradycja ustna 1000–600 p.n.e., spisanie 600–400 p.n.e., redakcja 400–200 p.n.e.. Starsza opowieść o Hiobie i późniejsze dialogi poetyckie.",
+      "compositionPlace": "Juda",
+      "compositionAuthors": "Nieznany mędrzec; prolog i epilog prozą są starsze od dialogów poetyckich",
+      "compositionSources": "Starsza opowieść o Hiobie i późniejsze dialogi poetyckie.",
+      "stages": [
+        { "kind": "oral", "from": -1000, "to": -600 },
+        { "kind": "written", "from": -600, "to": -400 },
+        { "kind": "redaction", "from": -400, "to": -200 }
+      ],
+      "relatedLocations": ["loc-jerusalem"],
+      "relatedEvents": ["canon-hi"],
+      "references": ["Hi"]
+    },
+    {
+      "id": "comp-prz",
+      "name": "Księga Przysłów — powstanie",
+      "type": "composition",
+      "category": "f-wisdom",
+      "section": "Księgi mądrościowe",
+      "abbr": "Prz",
+      "startYear": -950,
+      "endYear": -300,
+      "confidence": "disputed",
+      "description": "Etapy: spisanie 950–700 p.n.e., redakcja 500–300 p.n.e.. Zbiory przypisywane Salomonowi, Agurowi i Lemuelowi, starsze zbiory egipskie jako wzory.",
+      "compositionPlace": "Jerozolima (dwór; skrybowie Ezechiasza, Prz 25,1)",
+      "compositionAuthors": "Mędrcy dworscy, późniejsi redaktorzy",
+      "compositionSources": "Zbiory przypisywane Salomonowi, Agurowi i Lemuelowi, starsze zbiory egipskie jako wzory.",
+      "stages": [
+        { "kind": "written", "from": -950, "to": -700 },
+        { "kind": "redaction", "from": -500, "to": -300 }
+      ],
+      "relatedLocations": ["loc-jerusalem"],
+      "relatedEvents": ["canon-prz"],
+      "references": ["Prz"]
+    },
+    {
+      "id": "comp-pnp",
+      "name": "Pieśń nad Pieśniami — powstanie",
+      "type": "composition",
+      "category": "f-wisdom",
+      "section": "Księgi mądrościowe",
+      "abbr": "Pnp",
+      "startYear": -450,
+      "endYear": -100,
+      "confidence": "disputed",
+      "description": "Etapy: spisanie 450–200 p.n.e., redakcja 200–100 p.n.e.. Zbiór pieśni miłosnych podobnych do poezji bliskowschodniej.",
+      "compositionPlace": "Juda",
+      "compositionAuthors": "Poeta nieznany; tradycja wskazuje Salomona",
+      "compositionSources": "Zbiór pieśni miłosnych podobnych do poezji bliskowschodniej.",
+      "stages": [
+        { "kind": "written", "from": -450, "to": -200 },
+        { "kind": "redaction", "from": -200, "to": -100 }
+      ],
+      "relatedLocations": ["loc-jerusalem"],
+      "relatedEvents": ["canon-pnp"],
+      "references": ["Pnp"]
+    },
+    {
+      "id": "comp-koh",
+      "name": "Księga Koheleta — powstanie",
+      "type": "composition",
+      "category": "f-wisdom",
+      "section": "Księgi mądrościowe",
+      "abbr": "Koh",
+      "startYear": -300,
+      "endYear": -200,
+      "confidence": "disputed",
+      "description": "Etapy: spisanie 300–200 p.n.e.. Mądrość hellenistyczna: refleksja nad sensem życia.",
+      "compositionPlace": "Jerozolima",
+      "compositionAuthors": "Autor zwany Kohelet; tradycja wskazuje Salomona",
+      "compositionSources": "Mądrość hellenistyczna: refleksja nad sensem życia.",
+      "stages": [
+        { "kind": "written", "from": -300, "to": -200 }
+      ],
+      "relatedLocations": ["loc-jerusalem"],
+      "relatedEvents": ["canon-koh"],
+      "references": ["Koh"]
+    },
+    {
+      "id": "comp-syr",
+      "name": "Mądrość Syracha — powstanie",
+      "type": "composition",
+      "category": "f-wisdom",
+      "section": "Księgi mądrościowe",
+      "abbr": "Syr",
+      "startYear": -190,
+      "endYear": -117,
+      "confidence": "probable",
+      "description": "Etapy: spisanie 190–175 p.n.e., redakcja 132–117 p.n.e.. Nauki mędrca; prolog wnuka podaje datę przekładu.",
+      "compositionPlace": "Jerozolima (hebr.), Aleksandria (przekład grecki)",
+      "compositionAuthors": "Jezus syn Syracha; jego wnuk jako tłumacz",
+      "compositionSources": "Nauki mędrca; prolog wnuka podaje datę przekładu.",
+      "stages": [
+        { "kind": "written", "from": -190, "to": -175 },
+        { "kind": "redaction", "from": -132, "to": -117 }
+      ],
+      "relatedLocations": ["loc-jerusalem", "loc-alexandria"],
+      "relatedEvents": ["canon-syr"],
+      "references": ["Syr"]
+    },
+    {
+      "id": "comp-mdr",
+      "name": "Księga Mądrości — powstanie",
+      "type": "composition",
+      "category": "f-wisdom",
+      "section": "Księgi mądrościowe",
+      "abbr": "Mdr",
+      "startYear": -50,
+      "endYear": 0,
+      "confidence": "disputed",
+      "description": "Etapy: spisanie 50–0 p.n.e.. Mądrość biblijna połączona z filozofią grecką.",
+      "compositionPlace": "Aleksandria",
+      "compositionAuthors": "Żydowski mędrzec hellenistyczny piszący po grecku",
+      "compositionSources": "Mądrość biblijna połączona z filozofią grecką.",
+      "stages": [
+        { "kind": "written", "from": -50, "to": 0 }
+      ],
+      "relatedLocations": ["loc-alexandria"],
+      "relatedEvents": ["canon-mdr"],
+      "references": ["Mdr"]
+    }
+  ]
+}

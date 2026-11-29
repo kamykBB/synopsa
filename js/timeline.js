@@ -2,17 +2,19 @@
 // (bez poziomego przewijania); przewijanie pionowe, gdy wierszy jest dużo.
 
 import { h, clamp, formatYear, formatRange } from "./utils.js";
-import { confidenceLabel, typeLabel } from "./labels.js";
+import { confidenceLabel, typeLabel, REGION_COLORS } from "./labels.js";
 
-const LANE_H = 30;
-const BAR_H = 24;
-const FONT = '12px "Source Sans 3", "Segoe UI", sans-serif';
+// Wymiary paska zależą od skali czcionki (--s ustawiane przez main.js na <html>).
+const scale = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
+const barH = () => Math.round(22 * scale());
+const laneH = () => Math.round(26 * scale());
+const fontCss = () => `${(12 * scale()).toFixed(1)}px "Source Sans 3", "Segoe UI", sans-serif`;
 const CONFIDENCE_OPACITY = { established: 1, probable: 0.88, approximate: 0.74, disputed: 0.6 };
 const TICK_STEPS = [10, 20, 25, 50, 100, 200, 250, 500, 1000];
 
 const measureCtx = document.createElement("canvas").getContext("2d");
 function textWidth(text) {
-  measureCtx.font = FONT;
+  measureCtx.font = fontCss();
   return measureCtx.measureText(text).width;
 }
 
@@ -36,8 +38,11 @@ export function createTimeline({ mount, model, onSelect, onToggleGroup }) {
   }).observe(mount);
 
   function labelWidth() {
-    const v = parseInt(getComputedStyle(mount).getPropertyValue("--label-w"), 10);
-    return Number.isFinite(v) ? v : 170;
+    // --label-w to szerokość bazowa z CSS (inna na wąskim ekranie); skalujemy ją i oddajemy CSS jako --lw.
+    const base = parseInt(getComputedStyle(mount).getPropertyValue("--label-w"), 10);
+    const w = Math.round((Number.isFinite(base) ? base : 150) * scale());
+    mount.style.setProperty("--lw", `${w}px`);
+    return w;
   }
 
   /** Układa elementy wiersza w "pasach" tak, aby się nie nakładały (z etykietami poza paskiem). */
@@ -130,17 +135,20 @@ export function createTimeline({ mount, model, onSelect, onToggleGroup }) {
     if (p.isPoint) classes.push("is-point");
     if (rec.layer) classes.push(`layer-${rec.layer}`);
     if (rec.stages) classes.push("has-stages");
+    const regionColor = REGION_COLORS[rec.region];
+    if (regionColor) classes.push("has-region");
     if (isSelected) classes.push("is-selected");
     if (isRelated) classes.push("is-related");
     if (muted) classes.push("is-muted");
 
-    const title = `${rec.name}\n${formatRange(rec.startYear, rec.endYear)} · ${typeLabel(rec.type)}${rec.confidence ? ` · ${confidenceLabel(rec.confidence)}` : ""}`;
+    const title = `${rec.name}${rec.region ? ` (${rec.region})` : ""}\n${formatRange(rec.startYear, rec.endYear)} · ${typeLabel(rec.type)}${rec.confidence ? ` · ${confidenceLabel(rec.confidence)}` : ""}`;
     return h("button", {
       type: "button", class: classes.join(" "), title, dataset: { id: rec.id },
       "aria-pressed": isSelected ? "true" : "false",
       style: {
-        left: `${p.left}px`, width: `${p.width}px`, top: `${4 + p.lane * LANE_H}px`, height: `${BAR_H}px`,
+        left: `${p.left}px`, width: `${p.width}px`, top: `${3 + p.lane * laneH()}px`, height: `${barH()}px`,
         "--o": String(CONFIDENCE_OPACITY[rec.confidence] ?? 0.8), "--group-color": rec.color,
+        ...(regionColor ? { "--region": regionColor } : {}),
       },
     }, rec.stages ? p.stagesEls() : null, h("span", { class: "tl-item-label", style: inLabelShift(p) }, rec.name));
   }
@@ -154,7 +162,7 @@ export function createTimeline({ mount, model, onSelect, onToggleGroup }) {
     const { from, to } = state;
     const x = (y) => ((y - from) / (to - from)) * plotW;
 
-    const body = h("div", { class: "tl-body" });
+    const body = h("div", { class: "tl-body", style: { "--bar-h": `${barH()}px` } });
     const { axis, grid } = buildAxis(from, to, plotW, labelW);
     body.append(axis, grid);
     // Kreski tylko w wierszu osi z datami (przyklejonym na górze), nie w treści wierszy.
@@ -185,7 +193,7 @@ export function createTimeline({ mount, model, onSelect, onToggleGroup }) {
 
       for (const row of rowsWithData) {
         const { placed, laneCount } = layoutRow(byRow.get(row.id), x, plotW);
-        const lanes = h("div", { class: "tl-lanes", style: { height: `${laneCount * LANE_H + 8}px`, width: `${plotW}px` } },
+        const lanes = h("div", { class: "tl-lanes", style: { height: `${laneCount * laneH() + 6}px`, width: `${plotW}px` } },
           placed.filter((p) => p.occEnd > 0 && p.occStart < plotW).map((p) => buildItem(p, state, view)));
         body.append(h("div", { class: "tl-row", style: { "--group-color": group.color } },
           h("button", {

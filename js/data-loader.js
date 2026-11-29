@@ -15,9 +15,9 @@ import { fold } from "./utils.js";
 import { typeLabel, LAYERS } from "./labels.js";
 
 // Pliki z rekordami osi czasu (klucz tablicy: "records"; timeline.json ma "items").
-const TIMELINE_FILES = ["empires", "biblical-events", "biblical-books", "canon-books", "composition", "archaeology", "cultures", "languages"];
+const TIMELINE_FILES = ["empires", "biblical-events", "biblical-books", "canon-books", "archaeology"];
 // Pliki "świeckie": rekordy trafiają do wierszy państw, a rodzaj (warstwa) wynika z pliku.
-const FILE_LAYER = { empires: "politics", cultures: "cultures", languages: "languages", archaeology: "archaeology", "canon-books": "canon" };
+const FILE_LAYER = { empires: "politics", archaeology: "archaeology", "canon-books": "canon" };
 
 const LOCATION_COLORS = { city: "#1f3d38", site: "#5c4636", place: "#3a4554" };
 
@@ -28,12 +28,15 @@ async function fetchJson(path) {
 }
 
 export async function loadModel(base = "data/") {
-  const names = [...TIMELINE_FILES, "timeline", "locations", "sources"];
+  const config = await fetchJson(`${base}timeline.json`);
+  const names = [...TIMELINE_FILES, "locations", "sources"];
   const loaded = Object.fromEntries(
     await Promise.all(names.map(async (name) => [name, await fetchJson(`${base}${name}.json`)])),
   );
-
-  const config = loaded.timeline;
+  // Narracje ksiąg: po jednym pliku na księgę (data/narratives/<skrót>.json), lista w timeline.json → narrativeFiles.
+  const narratives = await Promise.all((config.narrativeFiles ?? []).map((name) => fetchJson(`${base}narratives/${name}.json`)));
+  // Powstawanie Biblii: po jednym pliku na wiersz (data/formation/<wiersz>.json), lista w timeline.json → formationFiles.
+  const formation = await Promise.all((config.formationFiles ?? []).map((name) => fetchJson(`${base}formation/${name}.json`)));
   const warnings = [];
   const warn = (msg) => { warnings.push(msg); console.warn(`[dane] ${msg}`); };
 
@@ -50,6 +53,8 @@ export async function loadModel(base = "data/") {
   const layerById = new Map(LAYERS.map((l) => [l.id, l]));
   const timelineRecords = [
     ...TIMELINE_FILES.flatMap((name) => loaded[name].records),
+    ...narratives.flatMap((n) => n.records),
+    ...formation.flatMap((n) => n.records),
     ...(config.items ?? []),
   ];
   for (const rec of timelineRecords) {
@@ -66,7 +71,7 @@ export async function loadModel(base = "data/") {
   const rowRecords = [...rows.values()].map((row) => {
     const children = timelineRecords.filter((r) => r.row === row);
     return {
-      id: row.id, name: row.name, kind: "row", type: ROW_TYPES[row.groupId] ?? "row-period",
+      id: row.id, name: row.name, kind: "row", type: ROW_TYPES[row.groupId] ?? "row-book",
       category: row.groupName, color: row.color, description: row.description,
       startYear: children.length ? Math.min(...children.map((r) => r.startYear)) : null,
       endYear: children.length ? Math.max(...children.map((r) => r.endYear)) : null,
@@ -95,6 +100,11 @@ export async function loadModel(base = "data/") {
 
   // Relacje dwustronne
   const related = new Map([...byId.keys()].map((id) => [id, new Set()]));
+  // Narracja jest zawsze powiązana ze swoją księgą (wiersz "bk-rdz" ↔ rekord księgi "canon-rdz").
+  for (const rec of timelineRecords) {
+    const book = rec.type === "narrative" && rec.category?.startsWith("bk-") ? byId.get(`canon-${rec.category.slice(3)}`) : null;
+    if (book) { related.get(rec.id).add(book.id); related.get(book.id).add(rec.id); }
+  }
   for (const rec of [...timelineRecords, ...rowRecords, ...locations]) {
     for (const field of ["relatedLocations", "relatedEvents"]) {
       for (const otherId of rec[field] ?? []) {
@@ -109,8 +119,11 @@ export async function loadModel(base = "data/") {
   // Tekst do wyszukiwania (bez polskich znaków i wielkości liter)
   for (const rec of [...timelineRecords, ...locations]) {
     rec._haystack = fold([
-      rec.name, rec.description, rec.historicalSignificance, rec.biblicalSignificance,
-      rec.culture, rec.language, typeLabel(rec.type), rec.row?.name, rec.row?.groupName, rec.category, layerById.get(rec.layer)?.name, rec.section, rec.abbr,
+      rec.name, rec.description, rec.historicalSignificance, rec.biblicalSignificance, rec.passage, rec.ancientContext, rec.compositionNote,
+      ...Object.values(rec.fulfillment ?? {}), ...(rec.teaching ?? []),
+      ...(rec.typology ?? []).flatMap((t) => [t.type, t.antitype, t.nt]),
+      rec.tradition, rec.dating, rec.languageGenre, rec.structure, rec.sourcesNote, rec.witnesses, rec.canonicity, rec.debates,
+      rec.culture, rec.language, rec.region, typeLabel(rec.type), rec.row?.name, rec.row?.groupName, rec.category, layerById.get(rec.layer)?.name, rec.section, rec.abbr,
     ].filter(Boolean).join(" "));
   }
 

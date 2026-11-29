@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Test interfejsu edytora (czeka)</title>
+<style>body{font:14px/1.4 system-ui,sans-serif;margin:1rem}iframe{width:1400px;height:700px;border:1px solid #ccc}.ok{color:#176b3a}.bad{color:#a63d2f;font-weight:600}</style>
+</head>
+<body>
+<h1>Test interfejsu edytora (tryb bez zapisu)</h1>
+<pre id="out"></pre>
+<iframe id="f" src="../editor.html?mode=readonly&open=loc-babylon"></iframe>
+<script type="module">
+const out = document.getElementById("out");
+let fails = 0;
+const check = (ok, msg) => { if (!ok) fails++; out.insertAdjacentHTML("beforeend", `<span class="${ok ? "ok" : "bad"}">${ok ? "PASS" : "FAIL"}</span> ${msg}\n`); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const frame = document.getElementById("f");
+
+async function until(fn, what, ms = 8000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) { try { const v = fn(); if (v) return v; } catch { /* jeszcze nie */ } await sleep(50); }
+  throw new Error(`timeout: ${what}`);
+}
+
+async function run() {
+  await until(() => frame.contentDocument.querySelectorAll("#form .field").length > 5, "formularz");
+  const w = frame.contentWindow, d = frame.contentDocument;
+  const captured = [];
+  w.confirm = () => true;
+  w.URL.createObjectURL = (blob) => { captured.push(blob); return "blob:test"; };
+  w.HTMLAnchorElement.prototype.click = function () {};
+  const q = (s) => d.querySelector(s);
+  const fire = (el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true }));
+  const field = (key) => q(`.field[data-key="${key}"]`);
+  const setVal = (key, v) => { const el = field(key).querySelector("input,textarea,select"); el.value = v; fire(el, "input"); fire(el, "change"); };
+  const lastText = async () => captured.at(-1).text();
+  const orig = async (p) => (await fetch(`../data/${p}.json`)).text();
+
+  // 1) Edycja jednego pola: różni się dokładnie jedna linia
+  const before = await orig("locations");
+  check(q("#save").disabled, "brak zmian: Zapisz wyłączony");
+  setVal("description", "Zmieniony opis testowy Babilonu, dłuższy niż czterdzieści znaków.");
+  check(!q("#save").disabled, "po zmianie: Zapisz włączony");
+  check(!q("#dirty").hidden, "znacznik niezapisanych zmian");
+  q("#save").click();
+  await until(() => captured.length === 1, "pobranie pliku po zapisie");
+  const after1 = await lastText();
+  const a = before.split("\n"), b = after1.split("\n");
+  const changed = b.filter((l, i) => l !== a[i]);
+  check(a.length === b.length && changed.length === 1 && changed[0].includes("Zmieniony opis testowy"), `edycja jednego pola zmienia dokładnie 1 linię (zmienione: ${changed.length})`);
+  JSON.parse(after1); check(true, "zapisany plik jest poprawnym JSON");
+
+  // 2) Walidacja: puste wymagane pole blokuje zapis
+  setVal("name", "");
+  check(q("#save").disabled && !q("#problems").hidden, "puste „Nazwa” blokuje zapis i pokazuje błąd");
+  q("#revert").click();
+  await until(() => field("name").querySelector("input").value === "Babilon", "cofnięcie zmian");
+  check(q("#save").disabled, "po cofnięciu zmian Zapisz znów wyłączony");
+
+  // 3) Klonowanie
+  q("#clone").click();
+  await until(() => q("#title").textContent === "Nowy wpis", "tytuł nowego wpisu");
+  check(field("name").querySelector("input").value === "Babilon (kopia)", "klon: nazwa z dopiskiem (kopia)");
+  fire(field("name").querySelector("input"), "input");
+  check(field("id").querySelector("input").value === "loc-babilon-kopia" && !field("id").querySelector("input").readOnly, "klon: id wygenerowane z nazwy i edytowalne");
+  check(field("geometry") && q("#geo-panel") && !q("#geo-panel").hidden, "klon: panel mapy widoczny");
+
+  // 4) Nowy wpis z punktem na mapie
+  q("#new").click();
+  await until(() => q("#title").textContent === "Nowy wpis" && field("name").querySelector("input").value === "", "pusty nowy wpis");
+  setVal("name", "Testowe miasto");
+  setVal("category", "Mezopotamia");
+  setVal("description", "Miasto użyte wyłącznie w teście edytora, więc nie powinno trafić do danych.");
+  check(q("#save").disabled === false, "nowy wpis z wymaganymi polami można zapisać");
+  const kind = q(".geo-bar select"); kind.value = "point"; fire(kind, "change");
+  const coords = q(".geo-editor textarea"); coords.value = "31.5, 35.2"; fire(coords, "change");
+  const rel = field("relatedLocations").querySelector("input");
+  rel.value = "babil"; fire(rel, "input");
+  const first = field("relatedLocations").querySelector(".suggest li");
+  check(!!first && first.textContent.includes("Babilon"), "autouzupełnianie powiązań podpowiada Babilon");
+  first.dispatchEvent(new w.MouseEvent("mousedown", { bubbles: true }));
+  check(field("relatedLocations").querySelectorAll(".chip-edit").length === 1, "wybrane powiązanie jako chip");
+  q("#save").click();
+  await until(() => captured.length === 2, "pobranie po zapisie nowego wpisu");
+  const after2 = await lastText();
+  const parsed = JSON.parse(after2);
+  const rec = parsed.records.at(-1);
+  check(rec.id === "loc-testowe-miasto" && rec.name === "Testowe miasto", "nowy rekord dopisany na końcu z id z nazwy");
+  check(rec.geometry?.kind === "point" && rec.geometry.coords[0] === 31.5, "geometria punktu zapisana");
+  check(JSON.stringify(rec.relatedLocations) === '["loc-babylon"]', "powiązanie zapisane");
+  check(parsed.records.length === JSON.parse(before).records.length + 1, "liczba rekordów +1");
+  const idxOf = (s, t) => s.indexOf(t);
+  check(idxOf(after2, '"id": "loc-testowe-miasto"') < idxOf(after2, '"name": "Testowe miasto"'), "kolejność pól kanoniczna (id przed name)");
+
+  // 5) Lista i filtr
+  const fi = q("#search"); fi.value = "testowe"; fire(fi, "input");
+  check(d.querySelectorAll("#list li").length === 1, "filtr listy znajduje nowy wpis");
+
+  // 6) Kontrola wszystkich danych
+  q("#check").click();
+  await sleep(100);
+  check(q("#report").open && q("#report-body").textContent.includes("Błędy: 0"), "kontrola wszystkich danych: 0 błędów");
+  q("#report-close").click();
+
+  // 6b) Usuwanie: wpis znika z pliku, a odwołania do niego z innych rekordów
+  { const sel = q("#coll"); sel.value = "locations"; fire(sel, "change"); }
+  const babylonLi = [...d.querySelectorAll("#list li")].find((li) => li.dataset.id === "loc-babylon");
+  babylonLi.click(); await sleep(30);
+  const n0 = captured.length;
+  q("#delete").click();
+  await until(() => captured.length > n0, "pobranie po usunięciu");
+  await sleep(800); // zapisy plików idą kolejno
+  const texts = await Promise.all(captured.slice(n0).map((b) => b.text()));
+  check(texts.length >= 2, `usunięcie zapisuje też pliki z odwołaniami (${texts.length} plików)`);
+  check(texts.some((t) => t.includes('"range"')), "usunięcie czyści też wiersze osi w timeline.json");
+  check(texts.every((t) => !t.includes('"loc-babylon"')), "po usunięciu nigdzie nie zostaje odwołanie do loc-babylon");
+  texts.forEach((t) => JSON.parse(t)); check(true, "pliki po usunięciu są poprawnym JSON");
+
+  // 7) Inne kolekcje otwierają się bez wyjątków
+  for (const c of [...q("#coll").options].map((o) => o.value)) {
+    const sel = q("#coll"); sel.value = c; fire(sel, "change");
+    if (q("#confirm")) { /* brak */ }
+    const li = d.querySelector("#list li");
+    check(!!li, `kolekcja ${c}: lista niepusta`);
+    if (li) { li.click(); await sleep(30); check(d.querySelectorAll("#form .field").length > 4, `kolekcja ${c}: formularz się buduje`); }
+  }
+}
+// confirm() blokowałby test: odpowiadamy automatycznie
+frame.addEventListener("load", () => { frame.contentWindow.confirm = () => true; });
+run().then(() => { document.title = fails ? `FAIL ${fails}` : "PASS"; out.insertAdjacentHTML("beforeend", fails ? `\n<span class="bad">BŁĘDY: ${fails}</span>` : `\n<span class="ok">WSZYSTKO OK</span>`); })
+  .catch((e) => { out.insertAdjacentHTML("beforeend", `<span class="bad">WYJĄTEK: ${e.message}</span>\n`); document.title = "FAIL exception"; });
+</script>
+</body>
+</html>

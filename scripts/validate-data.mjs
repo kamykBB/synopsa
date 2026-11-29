@@ -1,77 +1,78 @@
-// Walidacja plików JSON: uruchom `node scripts/validate-data.mjs` (z katalogu głównego repozytorium).
-// Sprawdza: unikalność id, istnienie odwołań, kategorie z wierszami osi czasu, daty i geometrię.
-// Kod wyjścia 1 przy błędach — można podpiąć do CI.
+// Walidacja plików danych: `node scripts/validate-data.mjs` (z katalogu głównego repozytorium), używana też w CI.
+// Błędy (kod wyjścia 1): brak pól wymaganych, duplikaty id, odwołania do nieistniejących rekordów, kategoria bez wiersza osi,
+// odwrócone lata, zła geometria, niepoprawny JSON. Ostrzeżenia: plik nie jest w formacie kanonicznym edytora.
+// Odpowiednik bez Node: scripts/audit.ps1 (PowerShell, więcej uwag). Reguły edytora: editor/validate.js.
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { serializeFile } from "../editor/serialize.js";
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
-const read = (name) => JSON.parse(readFileSync(join(dir, `${name}.json`), "utf8"));
-
-const timelineFiles = ["empires", "biblical-events", "biblical-books", "archaeology", "cultures", "languages"];
-const config = read("timeline");
-const rows = new Set(config.groups.flatMap((g) => g.rows.map((r) => r.id)));
-const { min, max } = config.range;
-
 const errors = [];
 const warns = [];
-const ids = new Map(); // id -> plik
 
-const sets = {
-  ...Object.fromEntries(timelineFiles.map((f) => [f, read(f).records])),
-  "timeline (items)": config.items ?? [],
-  locations: read("locations").records,
-  sources: read("sources").records,
-};
+function readFile(name) {
+  const text = readFileSync(join(dir, `${name}.json`), "utf8");
+  try { return { text, data: JSON.parse(text) }; } catch (e) { errors.push(`${name}.json: niepoprawny JSON (${e.message})`); return null; }
+}
 
-for (const [file, records] of Object.entries(sets)) {
+const config = readFile("timeline")?.data;
+if (!config) { console.error(errors.join("\n")); process.exit(1); }
+
+const names = ["empires", "archaeology", "biblical-events", "biblical-books", "canon-books", "locations", "sources",
+  ...(config.narrativeFiles ?? []).map((n) => `narratives/${n}`), ...(config.formationFiles ?? []).map((n) => `formation/${n}`)];
+const rows = new Set(config.groups.flatMap((g) => g.rows.map((r) => r.id)));
+const { min, max } = config.range;
+const KINDS = { point: 1, area: 3, route: 2 };
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+
+const sets = new Map();
+for (const name of names) {
+  const f = readFile(name);
+  if (!f) continue;
+  sets.set(name, f.data.records ?? []);
+  if (f.text !== serializeFile(f.data)) warns.push(`${name}.json: format inny niż kanoniczny (edytor: Narzędzia → „Znormalizuj format plików”)`);
+}
+
+const ids = new Map();
+for (const row of rows) ids.set(row, "timeline.json (wiersz osi)");
+for (const [file, records] of sets) {
   for (const r of records) {
     const where = `${file}: "${r.id}"`;
-    for (const key of ["id", "name", "type", "category", "description"]) {
-      if (!r[key]) errors.push(`${where} — brak pola ${key}`);
-    }
-    if (ids.has(r.id)) errors.push(`${where} — duplikat id (też w ${ids.get(r.id)})`);
+    for (const key of ["id", "name", "type", "category", "description"]) if (!r[key]) errors.push(`${where}: brak pola ${key}`);
+    if (ids.has(r.id)) errors.push(`${where}: duplikat id (też w ${ids.get(r.id)})`);
     ids.set(r.id, file);
   }
 }
 
-for (const [file, records] of Object.entries(sets)) {
+for (const [file, records] of sets) {
+  const place = file === "locations" || file === "sources";
   for (const r of records) {
     const where = `${file}: "${r.id}"`;
+    if (!place && !rows.has(r.category)) errors.push(`${where}: category "${r.category}" nie ma wiersza w timeline.json`);
+    if (isNum(r.startYear) && isNum(r.endYear) && r.startYear > r.endYear) errors.push(`${where}: startYear > endYear`);
+    for (const k of ["startYear", "endYear"]) if (isNum(r[k]) && (r[k] < min || r[k] > max)) warns.push(`${where}: ${k} ${r[k]} poza zakresem osi`);
     for (const field of ["relatedLocations", "relatedEvents"]) {
-      if (!Array.isArray(r[field])) { warns.push(`${where} — brak tablicy ${field}`); continue; }
-      for (const ref of r[field]) if (!ids.has(ref)) errors.push(`${where}.${field} — nieistniejące id "${ref}"`);
+      for (const other of r[field] ?? []) if (!ids.has(other)) errors.push(`${where}: ${field} wskazuje nieistniejące id "${other}"`);
     }
-    for (const ref of r.references ?? []) {
-      // 'references' może zawierać id źródeł albo zwykły tekst; id wyglądające jak id rekordu, ale nieistniejące, to zwykle literówka
-      if (/^[a-z0-9]+(-[a-z0-9]+)+$/.test(ref) && !ids.has(ref)) warns.push(`${where}.references — "${ref}" wygląda jak id, ale nie istnieje`);
-    }
-
-    if (timelineFiles.includes(file) || file === "timeline (items)") {
-      if (!rows.has(r.category)) errors.push(`${where} — kategoria "${r.category}" nie ma wiersza w timeline.json`);
-      if (typeof r.startYear !== "number") errors.push(`${where} — startYear musi być liczbą`);
-      else if (r.endYear != null && r.endYear < r.startYear) errors.push(`${where} — endYear < startYear`);
-      if (r.startYear > max || (r.endYear ?? r.startYear) < min) warns.push(`${where} — poza zakresem suwaka (${min}…${max}), nigdy nie będzie widoczny`);
-      if (!["established", "probable", "approximate", "disputed"].includes(r.confidence)) warns.push(`${where} — nieznana wartość confidence "${r.confidence}"`);
-    }
-
-    if (file === "locations") {
+    for (const ref of r.references ?? []) if (/^(src|bib)-/.test(ref) && !ids.has(ref)) warns.push(`${where}: references "${ref}" wygląda na id, ale go nie ma`);
+    if (r.geometry) {
       const g = r.geometry;
-      if (!g || !["point", "area", "route"].includes(g.kind)) errors.push(`${where} — zła geometria`);
-      else {
-        const pts = g.kind === "point" ? [g.coords] : g.coords;
-        const minPts = { point: 1, area: 3, route: 2 }[g.kind];
-        if (pts.length < minPts) errors.push(`${where} — za mało punktów geometrii`);
-        for (const p of pts) if (!Array.isArray(p) || p.length !== 2 || Math.abs(p[0]) > 90 || Math.abs(p[1]) > 180) errors.push(`${where} — zła współrzędna ${JSON.stringify(p)}`);
-      }
+      const need = KINDS[g.kind];
+      const ok = need && (g.kind === "point"
+        ? Array.isArray(g.coords) && g.coords.length === 2 && g.coords.every(isNum)
+        : Array.isArray(g.coords) && g.coords.length >= need && g.coords.every((p) => Array.isArray(p) && p.length === 2 && p.every(isNum)));
+      if (!ok) errors.push(`${where}: niepoprawna geometria`);
     }
   }
 }
+for (const row of config.groups.flatMap((g) => g.rows)) {
+  for (const other of row.relatedLocations ?? []) if (!ids.has(other)) errors.push(`timeline.json: wiersz "${row.id}" wskazuje nieistniejące miejsce "${other}"`);
+}
 
-const total = [...ids.keys()].length;
-console.log(`Sprawdzono ${total} rekordów w ${Object.keys(sets).length} zbiorach.`);
-for (const w of warns) console.warn(`  ostrzeżenie: ${w}`);
-for (const e of errors) console.error(`  BŁĄD: ${e}`);
-if (errors.length) { console.error(`\n${errors.length} błędów.`); process.exit(1); }
-console.log(warns.length ? `OK (${warns.length} ostrzeżeń).` : "OK.");
+const total = [...sets.values()].reduce((n, l) => n + l.length, 0);
+for (const w of warns) console.warn(`UWAGA  ${w}`);
+for (const e of errors) console.error(`BŁĄD   ${e}`);
+console.log(`Rekordów: ${total} w ${sets.size} plikach; błędy: ${errors.length}, uwagi: ${warns.length}.`);
+process.exit(errors.length ? 1 : 0);
