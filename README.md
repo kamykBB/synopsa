@@ -1,4 +1,4 @@
-# Biblical History Explorer
+# Synopsa - atlas historii biblijnej
 
 Statyczny, interaktywny atlas starożytnego Bliskiego Wschodu: **historia polityczna**, **wydarzenia biblijne**, **powstawanie Biblii**, **archeologia** na jednych osiach czasu, zsynchronizowanych z mapą.
 
