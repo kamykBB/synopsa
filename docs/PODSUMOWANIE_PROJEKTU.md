@@ -25,7 +25,7 @@ Wykłady o Piśmie Świętym (kanon katolicki, Stary i Nowy Testament) wraz ze s
 
 - Statyczna aplikacja; dane w `data/`, narracje w `data/narratives/rdz.json`.
 - Teksty edytowane ręcznie w `editor.html`; propozycje zmian podawane jako gotowe bloki pole po polu.
-- Walidacja danych: `node scripts/validate-data.mjs`.
+- Walidacja danych lokalnie: `powershell -File scripts\audit.ps1`; `scripts/validate-data.mjs` działa w CI (GitHub Actions).
 
 | Wpis | Zakres | Zmiany |
 |---|---|---|
@@ -43,5 +43,5 @@ Wykłady o Piśmie Świętym (kanon katolicki, Stary i Nowy Testament) wraz ze s
 ## Dalsze kroki
 
 - Wpisy `nar-rdz-07` (Tablica ludów) i `nar-rdz-08` (Wieża Babel).
-- Po wprowadzeniu zmian: `node scripts/validate-data.mjs`.
+- Po wprowadzeniu zmian: `powershell -File scripts\audit.ps1`.
 - Ewentualne ujednolicenie notatek slajdów 1–47 z nową sekcją 8.
