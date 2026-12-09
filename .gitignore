@@ -27,9 +27,9 @@ tmp/
 /*.png
 /*.jpg
 
-# Notatki, plany i konfiguracja asystentów AI (nie są częścią projektu)
+# Notatki, plany i konfiguracja asystentów AI (nie są częścią projektu).
+# Wyjątek: CLAUDE.md (ustalenia projektowe) jest w repozytorium.
 .claude/
-CLAUDE.md
 CLAUDE.local.md
 AGENTS.md
 GEMINI.md
