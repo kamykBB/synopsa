@@ -8,6 +8,7 @@ Zbiera decyzje, preferencje autora i pułapki z dotychczasowej pracy (od 15.11.2
 - **Po co:** narzędzie do wykładów i analizy Biblii „kawałek po kawałku”: narracja po narracji, z tłem historii starożytnej i historią powstawania tekstu, z perspektywy nauczania katolickiego. Użytkownik prowadzi wykłady, przechodząc po narracjach (np. Rdz 1–11, „cykl protohistoryczny”).
 - **Zakres:** tylko Stary Testament (46 ksiąg kanonu katolickiego), oś −3500…0. Nowy Testament usunięty celowo. To, co po roku 0 (np. dalsze dzieje kanonu), opisujemy tylko w tekście (rekord `canon-later`).
 - **Język:** wszystko po polsku: interfejs, dane, odpowiedzi, opisy commitów.
+- **Wykłady:** tezy serii „Ekonomia zbawienia”, plan wykładu o literaturze starożytnego Bliskiego Wschodu i ich powiązania z rekordami atlasu są w [docs/wyklady.md](docs/wyklady.md). Przy pisaniu `ancientContext`, `teaching` i opisów archeologii trzymać się ustaleń z tego pliku.
 
 ## Środowisko i weryfikacja
 
