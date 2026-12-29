@@ -173,6 +173,7 @@ body.is-resizing .map-panel, body.is-resizing .timeline-wrap { pointer-events: n
 .icon-btn { flex: none; width: 2rem; height: 2rem; border: 0; border-radius: 8px; background: var(--surface); font-size: 1.25rem; line-height: 1; }
 .icon-btn:hover { background: var(--period); }
 .detail-body { padding: .8rem 1.1rem 2rem; display: flex; flex-direction: column; gap: .8rem; }
+.detail-body p { white-space: pre-line; } /* "\n" w danych = nowy akapit */
 .btn-primary { align-self: flex-start; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-fg); padding: .4rem .9rem; font-size: .875rem; font-weight: 500; }
 .btn-primary:hover { filter: brightness(1.2); }
 .meta { display: grid; grid-template-columns: auto 1fr; gap: .15rem .9rem; margin: 0; font-size: .875rem; }

@@ -187,6 +187,30 @@
       "references": ["Rdz 23"]
     },
     {
+      "id": "loc-beersheba",
+      "name": "Beer-Szeba",
+      "type": "city",
+      "category": "Kanaan / Izrael",
+      "startYear": null,
+      "endYear": null,
+      "description": "Miejsce na północnym skraju Negewu związane z Abrahamem i Izaakiem. Tu Abraham zawarł układ z Abimelekiem o studnię i zasadził tamaryszek (Rdz 21,22–34), a Jakub złożył ofiary w drodze do Egiptu (Rdz 46,1). Nazwę tłumaczy się jako „studnia siedmiu” lub „studnia przysięgi”. Zwrot „od Dan do Beer-Szeby” oznaczał cały kraj (Sdz 20,1), a Amos krytykował tutejszy kult (Am 5,5; 8,14). Punkt wskazuje stanowisko Tel Beer Szewa na wschód od dzisiejszego miasta. Odkryto tam warowne miasto z epoki żelaza i kamienie dużego ołtarza z rogami; osady z tradycyjnych czasów patriarchów nie znaleziono [do weryfikacji].",
+      "geometry": { "kind": "point", "coords": [31.245, 34.841] },
+      "wiki": "https://pl.wikipedia.org/wiki/Tel_Beer_Szewa",
+      "references": ["Rdz 21,22–34", "Rdz 26,23–33", "Rdz 46,1–5"]
+    },
+    {
+      "id": "loc-gerar",
+      "name": "Gerar",
+      "type": "city",
+      "category": "Kanaan / Izrael",
+      "startYear": null,
+      "endYear": null,
+      "description": "Miasto króla Abimeleka między Gazą a Beer-Szebą, gdzie Abraham (Rdz 20), a później Izaak (Rdz 26) podali żonę za siostrę. Położenie nie jest pewne: najczęściej wskazuje się Tel Haror w północno-zachodnim Negewie, duże warowne miasto środkowej epoki brązu [do weryfikacji]. Nazwanie Abimeleka królem Filistynów (Rdz 26,1) jest prawdopodobnie anachronizmem, bo Filistyni osiedlili się w Kanaanie dopiero ok. 1175 p.n.e.",
+      "geometry": { "kind": "point", "coords": [31.382, 34.607] },
+      "wiki": "https://pl.wikipedia.org/wiki/Gerar",
+      "references": ["Rdz 20,1–18", "Rdz 26,1–22"]
+    },
+    {
       "id": "loc-dibon",
       "name": "Dibon",
       "type": "site",
@@ -397,7 +421,7 @@
       "category": "migration",
       "startYear": -2000,
       "endYear": -1900,
-      "description": "Według Biblii Terach z rodziną wyrusza z Ur do Charanu (Rdz 11,31), skąd Abraham na polecenie Boga idzie do Kanaanu: przez Sychem, Betel i Hebron (Rdz 12,1–9), a w czasie głodu zstępuje do Egiptu (Rdz 12,10–20). Trasa jest schematyczna; historyczność wędrówki jest przedmiotem sporów.",
+      "description": "Według Biblii Terach z rodziną wyrusza z Ur do Charanu (Rdz 11,31), skąd Abraham na polecenie Boga idzie do Kanaanu: przez Sychem i Betel ku Negewowi (Rdz 12,1–9), a w czasie głodu zstępuje do Egiptu (Rdz 12,10–20), skąd wraca pod Betel i osiada w Hebronie (Rdz 13). Biblia nie podaje, dokąd w Egipcie dotarł; na mapie szlak kończy się we wschodniej Delcie. Trasa jest schematyczna; historyczność wędrówki jest przedmiotem sporów.",
       "color": "#1f3d38",
       "geometry": {
         "kind": "route",
@@ -407,12 +431,15 @@
           [36.867, 39.027],
           [33.513, 36.292],
           [31.93, 35.22],
-          [31.532, 35.099]
+          [31.532, 35.099],
+          [31.245, 34.841],
+          [31.1, 33.6],
+          [30.8, 31.84]
         ]
       },
       "wiki": "https://pl.wikipedia.org/wiki/Abraham",
       "relatedEvents": ["canon-rdz", "emp-ur-iii", "emp-canaan-citystates", "arch-egypt-execration"],
-      "references": ["Rdz 11–12"]
+      "references": ["Rdz 11–13"]
     },
     {
       "id": "route-exodus",
@@ -738,14 +765,14 @@
       "geometry": {
         "kind": "route",
         "coords": [
-          [31.25, 34.79],
+          [31.245, 34.841],
           [31.94, 35.22],
           [33.51, 36.29],
           [36.87, 39.03]
         ]
       },
       "wiki": "https://pl.wikipedia.org/wiki/Jakub_(postać_biblijna)",
-      "relatedLocations": ["loc-bethel", "loc-haran", "loc-damascus"],
+      "relatedLocations": ["loc-beersheba", "loc-bethel", "loc-haran", "loc-damascus"],
       "relatedEvents": ["canon-rdz", "emp-mitanni", "ev-nuzi"]
     },
     {
@@ -761,13 +788,13 @@
         "kind": "route",
         "coords": [
           [31.53, 35.1],
-          [31.25, 34.79],
+          [31.245, 34.841],
           [31.1, 33.6],
           [30.8, 31.84]
         ]
       },
       "wiki": "https://pl.wikipedia.org/wiki/Józef_(postać_biblijna)",
-      "relatedLocations": ["loc-hebron", "loc-pi-ramesses"],
+      "relatedLocations": ["loc-hebron", "loc-beersheba", "loc-pi-ramesses"],
       "relatedEvents": ["canon-rdz", "emp-hyksos", "emp-egypt-new"]
     },
     {
